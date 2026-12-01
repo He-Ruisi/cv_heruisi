@@ -311,87 +311,47 @@ export const en: TranslationData = {
     project: {
       breadcrumb: 'SECTION C · SELECTED INVENTIONS & INDIE SOFTWARE',
       pageTitle: 'Indie Software & Projects',
-      pageSub: 'All projects powered by Go + React, collaboratively accelerated with Claude Code, Antigravity, and Codex. Click any card to inspect architecture.',
+      pageSub: '',
       projects: [
         {
           id: 'neinote',
-          name: 'Neinote',
-          subtitle: 'Frictionless capture + immersive AI integration + structured export',
+          name: 'Neinote · Twiggo',
+          subtitle: 'Twiggo · Neinote — Where every little detail converges into life itself',
           category: 'Productivity',
-          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Vector DB', 'Claude Code'],
+          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Twiggo', 'Claude Code'],
           badge: 'GO + REACT',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Eliminate forgotten digital clutter by capturing sparks instantly into an internalized knowledge graph.',
-          description: 'Many note apps excel at collecting yet die in organizing. Neinote is built for high-velocity thinkers: muscle-memory global capture; context-aware AI synthesis that topologically clusters scattered insights; and one-click synthesis into polished long-form essays.',
-          aiWorkflow: 'Built with Claude Code and Antigravity. I directed the cognitive mental model, API contracts, and architecture; AI collaboratively implemented the Go storage daemon, tokenization pipeline, and fluid dual-column React UI.',
+          summary: 'Twiggo is a core module in Neinote that lets every little detail converge into life itself — visit the link below to explore.',
+          description: 'As a key module within Neinote, Twiggo focuses on capturing and connecting the small details of everyday life. It turns scattered sparks and fleeting moments into a cohesive personal narrative. Click the link to visit the Twiggo · Neinote page for full details.',
+          aiWorkflow: 'Built with Claude Code and Antigravity. I directed the cognitive mental model, API contracts, and architecture; AI collaboratively implemented the Go storage daemon and fluid React UI.',
           highlights: [
+            'Twiggo core module: Where every little detail converges into life itself',
             'Millisecond low-latency global capture',
-            'Context-aware semantic synthesis & concept clustering',
-            'Local-first storage ensuring complete data sovereignty',
-            'One-click structured Markdown export into speech outlines and essays'
+            'Context-aware organization without digital clutter',
+            'Visit twiggo.tcommon.top for full interactive details'
           ],
-          link: 'https://github.com/ruisihe/neinote',
+          link: 'https://twiggo.tcommon.top/',
           status: 'Active Dev'
         },
         {
-          id: 'tahx',
-          name: 'Tahx',
-          subtitle: 'Scene-first ledger & physical space item organizer',
+          id: 'accum',
+          name: 'Accum (禾只)',
+          subtitle: 'Cross-platform Flutter life-enhancing app for asset & item organization',
           category: 'Utility',
-          stack: ['Go', 'React', 'SQLite', 'RESTful API', 'Tailwind', 'Codex'],
-          badge: 'GO + REACT',
+          stack: ['Flutter', 'Dart', 'Cross-Platform', 'Asset Storage', 'Minimalist UI'],
+          badge: 'FLUTTER',
           image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Escape bookkeeping anxiety by anchoring expenses to living spaces and daily life scenes.',
-          description: 'Tahx re-evaluates the triangle of people, belongings, and capital. Instead of asking "how much was spent," it asks "what scene was lived and what item was gained." Integrating home inventory with financial tracking builds genuine life order.',
-          aiWorkflow: 'Pair-programmed with Codex and Claude. I designed the lightweight DDD domain model and minimalist UI system; AI accelerated standard-library Go REST endpoints, SQLite migration scripts, and state-driven storage matrices.',
+          summary: 'A cross-platform Flutter app centered on asset organization, built for silky-smooth, simple, and direct interaction.',
+          description: 'Accum (禾只) is a cross-platform life-enhancing application built with Flutter, focusing on personal asset and item organization. Stripping away complex hierarchies and forms, it delivers intuitive gestures and silky-smooth animations so every entry, categorization, and lookup feels effortless.',
+          aiWorkflow: 'Collaboratively refined Flutter state management and gesture animations with AI, ensuring consistent 60fps+ smoothness and clean architecture across platforms.',
           highlights: [
-            'Scene-first expense tracking eliminates categorical burnout',
-            'Physical item space mapping (rooms / bins / status)',
-            'Self-contained analytics revealing genuine living priorities',
-            'Responsive, minimalist technology aesthetic'
+            'Cross-platform Flutter experience with native-level smoothness',
+            'Centered on personal asset & item organization',
+            'Silky-smooth, simple, and direct interaction design',
+            'Restrained, focused UI aesthetic for everyday clarity'
           ],
           link: 'https://github.com/ruisihe/tahx',
           status: 'Active Dev'
-        },
-        {
-          id: 'goblins',
-          name: 'Ah! Goblins.',
-          subtitle: 'A minimalist dark-themed incremental text idle adventure',
-          category: 'Game',
-          stack: ['Go', 'React', 'Framer Motion', 'State Engine', 'AI Assisted'],
-          badge: 'GO + REACT',
-          image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Pure text and subtle monochrome animations constructing an absurd, restrained underground odyssey.',
-          description: 'Stripping away bloated 3D graphics, "Ah! Goblins." returns to narrative delight and mathematical progression. Players uncover subterranean relics, recruit companions, and make ethical choices as numbers tick in the dark.',
-          aiWorkflow: 'AI helped fit numerical formulas and generate micro-branching event trees, prototyping the Go offline simulation loop and React typewriter animations.',
-          highlights: [
-            'Minimalist dark aesthetics with typewriter prose dynamics',
-            'Non-linear numerical curves and random subterranean encounters',
-            'Lightweight Go offline progression engine',
-            'Absurdist black comedy narrative style'
-          ],
-          link: 'https://github.com/ruisihe/goblins-text-rpg',
-          status: 'Active Dev'
-        },
-        {
-          id: 'geophysics',
-          name: 'Long-Electrode Physical Tank Simulation',
-          subtitle: 'SUSTech undergraduate thesis & cross-disciplinary computing',
-          category: 'Science & Math',
-          stack: ['Python', 'MATLAB', 'Scheme (Lisp)', '3D Modeling', 'Finite Element'],
-          badge: 'SUSTech RESEARCH',
-          image: 'https://images.unsplash.com/photo-1507668077129-56e32842fceb?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Finite difference/element numerical computing and physical water-tank simulation of potential fields.',
-          description: 'Addressing geometric singularities in geophysical prospecting with extended current electrodes, this project constructed a laboratory water-tank physical simulation platform and matched numerical solutions against theoretical boundary disruptions.',
-          aiWorkflow: 'Established deep grounding in mathematical modeling. Later combined with Scheme functional paradigms and modern AI code analysis for scientific matrix calculations.',
-          highlights: [
-            'Physical water tank apparatus fabrication & precision acquisition',
-            'Analytic vs numerical comparison of finite geometric fields',
-            'Trained problem-solving rigor in complex physical systems',
-            'Recognized in SUSTech thesis defense excellence'
-          ],
-          link: 'https://github.com/ruisihe/long-electrode-simulation',
-          status: 'Completed'
         }
       ],
       workflowBadge: 'WORKFLOW STATEMENT',

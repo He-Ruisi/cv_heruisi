@@ -311,87 +311,47 @@ export const de: TranslationData = {
     project: {
       breadcrumb: 'RUBRIK C · INDIE-SOFTWARE & PROJEKT-SCHAU',
       pageTitle: 'Software-Werkschau & Projekte',
-      pageSub: 'Alle Projekte basieren auf Go + React und wurden durch Claude Code, Antigravity und Codex beschleunigt. Klick auf eine Karte für Architekturdetails.',
+      pageSub: '',
       projects: [
         {
           id: 'neinote',
-          name: 'Neinote',
-          subtitle: 'Reibungslose Erfassung + immersive KI-Synthese + strukturierter Export',
+          name: 'Neinote · Twiggo',
+          subtitle: 'Twiggo · Neinote — Wo jedes kleine Detail zum Leben selbst zusammenfließt',
           category: 'Productivity',
-          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Vector DB', 'Claude Code'],
+          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Twiggo', 'Claude Code'],
           badge: 'GO + REACT',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Beseitigt vergessene Gedankenfragmente und verwandelt Impulse sekundenschnell in verinnerlichtes Wissen.',
-          description: 'Viele Notizen-Apps sammeln fleißig, scheitern aber am Strukturieren. Neinote bietet blitzschnelle Eingabe, kontextbezogene semantische KI-Bündelung und wandelt Notizensplitter per Klick in ausgearbeitete Essays.',
+          summary: 'Twiggo ist ein Kernmodul von Neinote, das alle kleinen Details zum Leben selbst zusammenführt — besuchen Sie den Link für Details.',
+          description: 'Als wichtiges Modul von Neinote konzentriert sich Twiggo darauf, die feinen Details des Alltags einzufangen und zu verbinden. Besuchen Sie die Twiggo · Neinote Seite über den Link, um alle Details zu entdecken.',
           aiWorkflow: 'Erstellt mit Claude Code und Antigravity. Ich definierte Domänenmodelle, Schnittstellen und Architektur; KI implementierte den Go-Speicherdienst und das React-Interface.',
           highlights: [
+            'Twiggo-Kernmodul: Wo jedes kleine Detail zum Leben selbst zusammenfließt',
             'Verzögerungsfreie globale Blitz-Eingabe',
-            'Semantische KI-Bündelung zu Wissensgraphen',
-            'Local-First Architektur für absolute Datensouveränität',
-            'Export strukturierter Markdown-Texte in Vorträge und Essays'
+            'Kontextbezogene Ordnung ohne digitales Chaos',
+            'Besuchen Sie twiggo.tcommon.top für alle Details'
           ],
-          link: 'https://github.com/ruisihe/neinote',
+          link: 'https://twiggo.tcommon.top/',
           status: 'Active Dev'
         },
         {
-          id: 'tahx',
-          name: 'Tahx',
-          subtitle: 'Szenarien-Haushaltsbuch & physische Raumordnung',
+          id: 'accum',
+          name: 'Accum (禾只)',
+          subtitle: 'Plattformübergreifende Flutter-App zur Vermögens- und Gegenstandsordnung',
           category: 'Utility',
-          stack: ['Go', 'React', 'SQLite', 'RESTful API', 'Tailwind', 'Codex'],
-          badge: 'GO + REACT',
+          stack: ['Flutter', 'Dart', 'Cross-Platform', 'Ordnung', 'Minimalist UI'],
+          badge: 'FLUTTER',
           image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Befreit von Haushaltsbuch-Frust durch Verknüpfung von Ausgaben mit konkreten Lebensräumen und Gegenständen.',
-          description: 'Tahx hinterfragt das Verhältnis von Mensch, Eigentum und Geld. Statt nur Beträge zu erfassen, wird verzeichnet, in welcher Lebenssituation welcher Gegenstand angeschafft wurde.',
-          aiWorkflow: 'Paarprogrammierung mit Codex und Claude. Ich entwarf das leichtgewichtige DDD-Modell; KI erstellte Go-REST-Endpunkte und reaktive Komponenten.',
+          summary: 'Eine plattformübergreifende Flutter-App für Vermögens- und Gegenstandsordnung mit seidenweicher, einfacher und direkter Interaktion.',
+          description: 'Accum (禾只) ist eine mit Flutter entwickelte plattformübergreifende App zur Verbesserung des Alltags durch klare Ordnung von Vermögenswerten und Gegenständen. Mit intuitiven Gesten und flüssigen Animationen wird jede Erfassung und Suche mühelos.',
+          aiWorkflow: 'Gemeinsam mit KI wurden Flutter-Zustandsverwaltung und Gestenanimationen für konsistente Performance auf allen Plattformen verfeinert.',
           highlights: [
-            'Szenarien-Fokus verhindert Kategorisierungs-Müdigkeit',
-            'Physische Gegenstands-Zuordnung nach Zimmern und Kisten',
-            'Transparente Statistiken über reale Lebensprioritäten',
-            'Klares, minimalistisches Technologie-Design'
+            'Plattformübergreifendes Flutter-Erlebnis auf nativem Niveau',
+            'Fokus auf klare Vermögens- und Gegenstandsordnung',
+            'Seidenweiche, einfache und direkte Interaktion',
+            'Reduziertes, fokussiertes Design für den Alltag'
           ],
           link: 'https://github.com/ruisihe/tahx',
           status: 'Active Dev'
-        },
-        {
-          id: 'goblins',
-          name: 'Ah! Goblins.',
-          subtitle: 'Ein minimalistisches, düsteres Inkremental-Text-Abenteuer',
-          category: 'Game',
-          stack: ['Go', 'React', 'Framer Motion', 'State Engine', 'AI Assisted'],
-          badge: 'GO + REACT',
-          image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Reiner Text und monochrome Ästhetik erschaffen eine absurde, packende unterirdische Expedition.',
-          description: 'Ohne überladene 3D-Grafiken kehrt das Spiel zu packender Erzählung und Zahlenspiel zurück. Spieler erkunden Gewölbe, rekrutieren Gefährten und treffen moralische Entscheidungen.',
-          aiWorkflow: 'KI half bei der mathematischen Formelberechnung und den Verzweigungsbäumen sowie beim Go-Offline-Berechnungsmotor.',
-          highlights: [
-            'Minimalistisches Schwarz-Weiß-Design mit Schreibmaschinen-Feeling',
-            'Nicht-lineare Zahlenkurven und zufällige Begegnungen',
-            'Schlanker Go-Offlinerechner für kontinuierlichen Fortschritt',
-            'Schwarzer Humor und absurde literarische Erzählweise'
-          ],
-          link: 'https://github.com/ruisihe/goblins-text-rpg',
-          status: 'Active Dev'
-        },
-        {
-          id: 'geophysics',
-          name: 'Physikalische Tanksimulation für Elektrodenwiderstand',
-          subtitle: 'SUSTech Bachelorarbeit & interdisziplinäre Berechnungen',
-          category: 'Science & Math',
-          stack: ['Python', 'MATLAB', 'Scheme (Lisp)', '3D Modeling', 'Finite Element'],
-          badge: 'SUSTech RESEARCH',
-          image: 'https://images.unsplash.com/photo-1507668077129-56e32842fceb?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Finite-Differenzen-/Element-Methoden und physikalischer Wassertank zur Potenzialfeld-Simulation.',
-          description: 'Untersuchung geometrischer Singularitäten bei geophysikalischen Lang-Elektroden. Aufbau eines Wassertank-Versuchsstands und Abgleich mit numerischen Modellierungen.',
-          aiWorkflow: 'Legte das mathematische Fundament für spätere funktionale Programmierparadigmen und KI-gestützte Code-Analysen.',
-          highlights: [
-            'Konstruktion der Versuchsanordnung und präzise Datenerfassung',
-            'Vergleich analytischer und numerischer Feldberechnungen',
-            'Fundiertes Problemlösungsvermögen in komplexen physikalischen Systemen',
-            'Hervorragende Bewertung in der universitären Verteidigung'
-          ],
-          link: 'https://github.com/ruisihe/long-electrode-simulation',
-          status: 'Completed'
         }
       ],
       workflowBadge: 'ARBEITSWEISE',

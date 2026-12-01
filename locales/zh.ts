@@ -310,87 +310,47 @@ export const zh: TranslationData = {
     project: {
       breadcrumb: '造物展厅',
       pageTitle: '造物展厅',
-      pageSub: '以 Go + React 为核心驱动，全量由 Claude Code、Antigravity、Codex 深度结对赋能。点击卡片查看详细架构拆解。',
+      pageSub: '',
       projects: [
         {
           id: 'neinote',
-          name: 'Neinote',
-          subtitle: '快速录入 + 沉浸式 AI 整合 + 一键输出的知识内化笔记应用',
+          name: 'Neinote · Twiggo',
+          subtitle: 'Twiggo · Neinote — 让所有的细枝末节，汇聚成生活本身',
           category: '效率工具',
-          stack: ['Go', 'React', 'TypeScript', 'Tailwind', '向量库', '人机协同'],
+          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Twiggo', '人机协同'],
           badge: '全栈工程',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
-          summary: '打破碎片闪念堆积死角，将灵感秒级捕捉并转化为真正内化的系统知识。',
-          description: '许多笔记应用重在“收集”，却死于“整理”。Neinote 专为高频思考者打造：提供接近肌肉记忆的全局低延迟录入通道；内置上下文感知的 AI 整合引擎，能将散落的思考切片自动拓扑为知识网络；支持一键将碎片提炼成结构化文章与长文输出。',
-          aiWorkflow: '全流程由 Claude Code & Antigravity 深度辅助落地。由我负责知识内化的核心心智模型设计、API契约约束与前后端架构，AI 协同实现了高并发 Go 存储服务、分词索引管线及 React 双栏流体交互。',
+          summary: 'Twiggo 是 Neinote 中的核心模块，让所有的细枝末节汇聚成生活本身——点击下方链接即刻前往体验详情。',
+          description: 'Twiggo 作为 Neinote 知识内化体系中的重要模块，专注于捕捉与串联日常的每一处细枝末节。它打破碎片闪念堆积的死角，将散落的思考、生活切片与灵感自然汇聚为有温度的个人生活脉络。欢迎点击链接进入 Twiggo · Neinote 专题页面查看完整设计与交互详情。',
+          aiWorkflow: '全流程由 Claude Code & Antigravity 深度辅助落地。由我负责核心心智模型设计、API 契约约束与前后端架构，AI 协同实现了高并发 Go 存储服务与流畅的 React 交互体验。',
           highlights: [
-            '毫秒级无摩擦的闪念唤醒录入通道',
-            'AI 沉浸式语义归并与概念内化建议',
-            'Local-First 本地优先存储，数据主权完全私有',
-            '结构化 Markdown 一键重组为演讲提纲与正式长文'
+            'Twiggo 核心模块：让所有的细枝末节，汇聚成生活本身',
+            '毫秒级无摩擦的闪念唤醒与轻量记录通道',
+            '上下文感知的整理与内化，告别碎片堆积',
+            '点击项目链接前往 twiggo.tcommon.top 查看完整详情'
           ],
-          link: 'https://github.com/ruisihe/neinote',
+          link: 'https://twiggo.tcommon.top/',
           status: '积极推进'
         },
         {
-          id: 'tahx',
-          name: 'Tahx',
-          subtitle: '以“场景清单”为宗旨的记账 + 物件空间收纳软件',
+          id: 'accum',
+          name: 'Accum（禾只）',
+          subtitle: '基于 Flutter 开发的跨平台资产收纳整理与生活增强软件',
           category: '生活实用',
-          stack: ['Go', 'React', 'SQLite', 'RESTful', 'Tailwind', '人机协同'],
-          badge: '全栈工程',
+          stack: ['Flutter', 'Dart', '跨平台', '资产收纳', '极简交互'],
+          badge: 'Flutter 跨平台',
           image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1200&auto=format&fit=crop',
-          summary: '告别流水账的记账焦虑，将金钱消耗与物理空间、生活场景深度映射绑定。',
-          description: 'Tahx 重新思考了“人、物件与支出”的关系。不仅仅记录“花了多少钱”，而是记录“在什么生活场景下获得了什么”。同时集成空间物品收纳矩阵，让居家整理与财务规划合二为一，避免重复消费并沉淀生活秩序感。',
-          aiWorkflow: '与 Codex 及 Claude 深度结对编程。由我制定轻量级领域驱动设计（DDD）模型与极简UI规范，AI 加速完成了 Go 标准库风格的 RESTful API、SQLite 事务迁移脚本以及 React 状态驱动的收纳卡片。',
+          summary: '以资产收纳整理为核心的跨平台生活增强软件，追求丝滑、简单、直接的交互体验。',
+          description: 'Accum（禾只）是一款使用 Flutter 打造的跨平台生活增强软件，聚焦于个人资产与日常物件的收纳整理。剥离冗余复杂的层级与表单，以直觉化的手势与丝滑流畅的动效，让每一次录入、归类与查找都简单直接，帮助你在数字与物理空间中建立清晰的生活秩序。',
+          aiWorkflow: '借助 AI 协同打磨 Flutter 跨平台状态管理与手势动效细节，在保持代码简洁的同时，确保多端一致的丝滑帧率与响应速度。',
           highlights: [
-            '“场景优先”的收支追踪，杜绝繁复细分类的记账疲劳',
-            '实体物品空间多维映射（房间/箱盒/当前状态）',
-            '轻量自闭环数据统计，清晰洞察真实生活开销重心',
-            '全平台自适应响应式界面，极简性冷淡科技风'
+            'Flutter 跨平台原生级体验，多端一致流畅运行',
+            '以资产收纳整理为核心，清晰掌握个人物件与资产状态',
+            '丝滑、简单、直接的交互设计，零学习成本上手',
+            '克制专注的界面美学，回归生活整理本身'
           ],
           link: 'https://github.com/ruisihe/tahx',
           status: '积极推进'
-        },
-        {
-          id: 'goblins',
-          name: '啊！是哥布林。',
-          subtitle: '一款极简暗黑风的增量文字放置与冒险游戏',
-          category: '文字游戏',
-          stack: ['Go', 'React', 'Framer Motion', '状态引擎', '人机协同'],
-          badge: '全栈工程',
-          image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1200&auto=format&fit=crop',
-          summary: '用纯文字与极简黑白灰呼吸动效，构建一个荒诞、克制却极度上头的地下冒险世界。',
-          description: '《啊！是哥布林。》(Ah! Goblins.) 是一款返璞归真的文字增量放置游戏。剥离华丽的 3D 浮夸材质，回归文字叙事与纯粹数值驱动。玩家在黑暗的地穴深处探寻遗物、招募同伴、做出道德抉择，在时间流动中感受数字增长与荒诞世界的碰撞。',
-          aiWorkflow: '借助 AI 探索数值公式拟合与微剧情事件树生成。AI 高效完成了状态转移引擎的原型打磨，并使用 React + Framer Motion 打造了极具打字机质感的黑白灰克制视觉。',
-          highlights: [
-            '极简暗黑美学：黑白灰排版与呼吸感文字交互',
-            '非线性增量数值曲线与地牢随机遭遇机制',
-            '轻量级 Go 离线推演引擎，随时继续地下探索',
-            '黑色幽默与荒诞文学风格的文本叙事'
-          ],
-          link: 'https://github.com/ruisihe/goblins-text-rpg',
-          status: '火热构建'
-        },
-        {
-          id: 'geophysics',
-          name: '长电极模拟实验',
-          subtitle: '南科大学士毕业论文课题与跨学科科学计算探索',
-          category: '科学计算',
-          stack: ['Python', 'MATLAB', 'Scheme', '3D建模', '数值计算'],
-          badge: '学术科研',
-          image: 'https://images.unsplash.com/photo-1507668077129-56e32842fceb?q=80&w=1200&auto=format&fit=crop',
-          summary: '运用有限差分/有限元数值计算与物理水槽模拟，探索不均匀介质中电场空间分布。',
-          description: '在南方科技大学地球与空间科学系攻读学士学位期间的核心科研课题。针对油气勘探与工程地球物理中长电极供电的几何奇异性，搭建了物理模拟水槽实验平台，并基于 MATLAB/Python 编写数值正演模拟程序，验证边界条件对电位响应的扰动规律。',
-          aiWorkflow: '该项目奠定了我扎实的数学物理抽象根底。后续将 Scheme (Lisp) 的函数式哲学与现代 AI 代码重构工具结合，提炼出一批轻量级科学矩阵计算脚本。',
-          highlights: [
-            '物理水槽实验装置搭建与精细数据采集',
-            '长电极有限几何电场解析解与数值解对比',
-            '锻炼了面对复杂物理系统的建模拆解与工程动手能力',
-            '荣获南科大优秀毕业设计学术答辩认可'
-          ],
-          link: 'https://github.com/ruisihe/long-electrode-simulation',
-          status: '顺利结题'
         }
       ],
       workflowBadge: '开发范式',
