@@ -1157,20 +1157,37 @@ const App: React.FC = () => {
                     ))}
                   </div>
 
-                  {selectedProject.link && (
+                  {(selectedProject.link || selectedProject.liveDemo) && (
                     <div className="pt-4 mt-3 border-t border-[#111111] flex flex-wrap gap-3 items-center justify-between">
-                      <a
-                        href={selectedProject.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-[#111111] text-[#F9F9F7] hover:bg-[#CC0000] px-4 py-2 font-mono text-xs font-bold tracking-wider transition-colors hard-shadow-sm cursor-pointer min-h-[40px]"
-                        data-hover="true"
-                        data-cursor="GITHUB"
-                      >
-                        <Code2 className="w-4 h-4" />
-                        <span>{t.common.viewRepo || (language === 'zh' ? '访问仓库 →' : 'VIEW REPOSITORY →')}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
+                      <div className="flex flex-wrap gap-3 items-center">
+                        {selectedProject.liveDemo && (
+                          <a
+                            href={selectedProject.liveDemo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 bg-[#CC0000] text-[#F9F9F7] hover:bg-[#111111] px-4 py-2 font-mono text-xs font-bold tracking-wider transition-colors hard-shadow-sm cursor-pointer min-h-[40px]"
+                            data-hover="true"
+                            data-cursor="DEMO"
+                          >
+                            <span>LIVE DEMO</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                        {selectedProject.link && (
+                          <a
+                            href={selectedProject.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 bg-[#111111] text-[#F9F9F7] hover:bg-[#CC0000] px-4 py-2 font-mono text-xs font-bold tracking-wider transition-colors hard-shadow-sm cursor-pointer min-h-[40px]"
+                            data-hover="true"
+                            data-cursor="GITHUB"
+                          >
+                            <Code2 className="w-4 h-4" />
+                            <span>{t.common.viewRepo || (language === 'zh' ? '访问仓库 →' : 'VIEW REPOSITORY →')}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
                       <span className="font-mono text-[10px] text-[#737373]">
                         {language === 'zh' ? '开源项目' : 'OPEN SOURCE REPOSITORY'}
                       </span>

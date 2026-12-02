@@ -341,14 +341,14 @@ export const en: TranslationData = {
         },
         {
           id: 'accum',
-          name: 'Accum (禾只)',
+          name: 'Amass (禾只)',
           subtitle: 'Cross-platform Flutter life-enhancing app for asset & item organization',
           category: 'Utility',
           stack: ['Flutter', 'Dart', 'Cross-Platform', 'Asset Storage', 'Minimalist UI'],
           badge: 'FLUTTER',
-          image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1200&auto=format&fit=crop',
+          image: '/amass-logo.jpg',
           summary: 'A cross-platform Flutter app centered on asset organization, built for silky-smooth, simple, and direct interaction.',
-          description: 'Accum (禾只) is a cross-platform life-enhancing application built with Flutter, focusing on personal asset and item organization. Stripping away complex hierarchies and forms, it delivers intuitive gestures and silky-smooth animations so every entry, categorization, and lookup feels effortless.',
+          description: 'Amass (禾只) is a cross-platform life-enhancing application built with Flutter, focusing on personal asset and item organization. Stripping away complex hierarchies and forms, it delivers intuitive gestures and silky-smooth animations so every entry, categorization, and lookup feels effortless.',
           aiWorkflow: 'Collaboratively refined Flutter state management and gesture animations with AI, ensuring consistent 60fps+ smoothness and clean architecture across platforms.',
           highlights: [
             'Cross-platform Flutter experience with native-level smoothness',
@@ -357,6 +357,7 @@ export const en: TranslationData = {
             'Restrained, focused UI aesthetic for everyday clarity'
           ],
           link: 'https://github.com/ruisihe/tahx',
+          liveDemo: 'https://amass-demo.tcommon.top/',
           status: 'Active Dev'
         }
       ],

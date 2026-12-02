@@ -340,14 +340,14 @@ export const zh: TranslationData = {
         },
         {
           id: 'accum',
-          name: 'Accum（禾只）',
+          name: 'Amass（禾只）',
           subtitle: '基于 Flutter 开发的跨平台资产收纳整理与生活增强软件',
           category: '生活实用',
           stack: ['Flutter', 'Dart', '跨平台', '资产收纳', '极简交互'],
           badge: 'Flutter 跨平台',
-          image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1200&auto=format&fit=crop',
+          image: '/amass-logo.jpg',
           summary: '以资产收纳整理为核心的跨平台生活增强软件，追求丝滑、简单、直接的交互体验。',
-          description: 'Accum（禾只）是一款使用 Flutter 打造的跨平台生活增强软件，聚焦于个人资产与日常物件的收纳整理。剥离冗余复杂的层级与表单，以直觉化的手势与丝滑流畅的动效，让每一次录入、归类与查找都简单直接，帮助你在数字与物理空间中建立清晰的生活秩序。',
+          description: 'Amass（禾只）是一款使用 Flutter 打造的跨平台生活增强软件，聚焦于个人资产与日常物件的收纳整理。剥离冗余复杂的层级与表单，以直觉化的手势与丝滑流畅的动效，让每一次录入、归类与查找都简单直接，帮助你在数字与物理空间中建立清晰的生活秩序。',
           aiWorkflow: '借助 AI 协同打磨 Flutter 跨平台状态管理与手势动效细节，在保持代码简洁的同时，确保多端一致的丝滑帧率与响应速度。',
           highlights: [
             'Flutter 跨平台原生级体验，多端一致流畅运行',
@@ -356,6 +356,7 @@ export const zh: TranslationData = {
             '克制专注的界面美学，回归生活整理本身'
           ],
           link: 'https://github.com/ruisihe/tahx',
+          liveDemo: 'https://amass-demo.tcommon.top/',
           status: '积极推进'
         }
       ],

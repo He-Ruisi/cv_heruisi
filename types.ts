@@ -22,6 +22,7 @@ export interface Project {
     core: string;
   }[];
   link?: string;
+  liveDemo?: string;
   status: string;
 }
 

@@ -341,14 +341,14 @@ export const de: TranslationData = {
         },
         {
           id: 'accum',
-          name: 'Accum (禾只)',
+          name: 'Amass (禾只)',
           subtitle: 'Plattformübergreifende Flutter-App zur Vermögens- und Gegenstandsordnung',
           category: 'Utility',
           stack: ['Flutter', 'Dart', 'Cross-Platform', 'Ordnung', 'Minimalist UI'],
           badge: 'FLUTTER',
-          image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1200&auto=format&fit=crop',
+          image: '/amass-logo.jpg',
           summary: 'Eine plattformübergreifende Flutter-App für Vermögens- und Gegenstandsordnung mit seidenweicher, einfacher und direkter Interaktion.',
-          description: 'Accum (禾只) ist eine mit Flutter entwickelte plattformübergreifende App zur Verbesserung des Alltags durch klare Ordnung von Vermögenswerten und Gegenständen. Mit intuitiven Gesten und flüssigen Animationen wird jede Erfassung und Suche mühelos.',
+          description: 'Amass (禾只) ist eine mit Flutter entwickelte plattformübergreifende App zur Verbesserung des Alltags durch klare Ordnung von Vermögenswerten und Gegenständen. Mit intuitiven Gesten und flüssigen Animationen wird jede Erfassung und Suche mühelos.',
           aiWorkflow: 'Gemeinsam mit KI wurden Flutter-Zustandsverwaltung und Gestenanimationen für konsistente Performance auf allen Plattformen verfeinert.',
           highlights: [
             'Plattformübergreifendes Flutter-Erlebnis auf nativem Niveau',
@@ -357,6 +357,7 @@ export const de: TranslationData = {
             'Reduziertes, fokussiertes Design für den Alltag'
           ],
           link: 'https://github.com/ruisihe/tahx',
+          liveDemo: 'https://amass-demo.tcommon.top/',
           status: 'Active Dev'
         }
       ],
