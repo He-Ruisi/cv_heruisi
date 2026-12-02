@@ -15,6 +15,12 @@ export interface Project {
   description: string;
   aiWorkflow: string; // 说明该项目如何借助 Claude Code / Antigravity / Codex 等 AI 辅助加速开发
   highlights: string[];
+  archiveVersions?: {
+    period: string;
+    stage: string;
+    tech: string;
+    core: string;
+  }[];
   link?: string;
   status: string;
 }

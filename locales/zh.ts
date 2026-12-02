@@ -314,20 +314,26 @@ export const zh: TranslationData = {
       projects: [
         {
           id: 'neinote',
-          name: 'Neinote · Twiggo',
-          subtitle: 'Twiggo · Neinote — 让所有的细枝末节，汇聚成生活本身',
+          name: 'Neinote · Twiggo（枝络）',
+          subtitle: 'Twiggo（枝络）· Neinote — Capture, Connect, Convey',
           category: '效率工具',
-          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Twiggo', '人机协同'],
+          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Twiggo（枝络）', '人机协同'],
           badge: '全栈工程',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Twiggo 是 Neinote 中的核心模块，让所有的细枝末节汇聚成生活本身——点击下方链接即刻前往体验详情。',
-          description: 'Twiggo 作为 Neinote 知识内化体系中的重要模块，专注于捕捉与串联日常的每一处细枝末节。它打破碎片闪念堆积的死角，将散落的思考、生活切片与灵感自然汇聚为有温度的个人生活脉络。欢迎点击链接进入 Twiggo · Neinote 专题页面查看完整设计与交互详情。',
-          aiWorkflow: '全流程由 Claude Code & Antigravity 深度辅助落地。由我负责核心心智模型设计、API 契约约束与前后端架构，AI 协同实现了高并发 Go 存储服务与流畅的 React 交互体验。',
+          summary: 'Twiggo（枝络）是 Neinote 体系的核心模块，围绕 Capture、Connect、Convey 目标，让细枝末节汇聚成个人生活脉络。',
+          description: '整个 Neinote + Twiggo（枝络）项目的核心目标是实现 Capture（捕捉）、Connect（连接）、Convey（表达/传递）的闭环。枝络专注于捕捉与串联日常的每一处细枝末节，打破碎片闪念堆积的死角，将其内化为可表达、可传递的个人知识与生活脉络。',
+          aiWorkflow: '人机协同覆盖 IDE、CLI、Web 端等全流程，整体工具占比约为 Google 70%、ChatGPT 20%、Anthropic 10%。由我主导心智模型、技术选型与架构演进，AI 协同完成各阶段原型验证与全栈工程落地。',
           highlights: [
-            'Twiggo 核心模块：让所有的细枝末节，汇聚成生活本身',
-            '毫秒级无摩擦的闪念唤醒与轻量记录通道',
-            '上下文感知的整理与内化，告别碎片堆积',
+            '核心目标：实现 Capture · Connect · Convey 的完整知识闭环',
+            'Twiggo（枝络）：毫秒级无摩擦闪念捕捉与上下文串联',
+            '历经多轮架构演进（Vue → Flutter → Tauri → React/Go）沉淀而来',
             '点击项目链接前往 twiggo.tcommon.top 查看完整详情'
+          ],
+          archiveVersions: [
+            { period: '2025.11', stage: '早期概念 / newNein', tech: 'Vue 3 → React + Supabase', core: '卡片写作 MVP、多视图与 Markdown 编辑器原型' },
+            { period: '2025.11 - 12', stage: 'BnX / Twigote', tech: 'Flutter Desktop + Drift/SQLite', core: '三栏桌面 Shell、树大纲解析与 3D 星系图谱' },
+            { period: '2026.01', stage: 'Neinote X', tech: 'Tauri + React 19 + TipTap + Orama', core: 'MathLive 公式、PDF 双向标注、MinerU 与本地向量检索' },
+            { period: '2026.04', stage: 'block-os / blockos_new', tech: 'React 19 + Tailwind v4 + Supabase/CF', core: '块级 AI 工作台、InlineAI 与插件化探索' }
           ],
           link: 'https://twiggo.tcommon.top/',
           status: '积极推进'

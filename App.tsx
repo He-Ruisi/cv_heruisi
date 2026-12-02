@@ -40,7 +40,7 @@ import AIChat from './components/AIChat';
 import { Project, TimelineNode, WritingItem, SkillGroup } from './types';
 import { Language, TRANSLATIONS } from './translations';
 
-type PageRoute = 'home' | 'resume' | 'timeline' | 'project' | 'blog' | 'about';
+type PageRoute = 'home' | 'resume' | 'project' | 'blog';
 
 // ==========================================
 // MAIN APP COMPONENT
@@ -54,7 +54,6 @@ const App: React.FC = () => {
   const [selectedWritingId, setSelectedWritingId] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [timelineFilter, setTimelineFilter] = useState<string>('ALL');
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
   const [copiedShareLink, setCopiedShareLink] = useState(false);
@@ -75,7 +74,7 @@ const App: React.FC = () => {
   useEffect(() => {
     const parseHash = () => {
       const hash = window.location.hash.replace('#/', '').replace('#', '').toLowerCase();
-      if (['resume', 'timeline', 'project', 'blog', 'about'].includes(hash)) {
+      if (['resume', 'project', 'blog'].includes(hash)) {
         setCurrentPage(hash as PageRoute);
       } else {
         setCurrentPage('home');
@@ -249,10 +248,8 @@ const App: React.FC = () => {
             <nav className="flex items-center justify-start md:justify-center gap-5 sm:gap-10 lg:gap-14 font-mono text-xs font-bold uppercase tracking-widest text-[#111111] overflow-x-auto no-scrollbar py-0.5 w-full md:w-auto scroll-smooth">
               {[
                 { id: 'resume', label: t.common.nav.resume },
-                { id: 'timeline', label: t.common.nav.timeline },
                 { id: 'project', label: t.common.nav.project },
                 { id: 'blog', label: t.common.nav.blog },
-                { id: 'about', label: t.common.nav.about },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -288,10 +285,8 @@ const App: React.FC = () => {
             {[
               { id: 'home', label: `01. ${t.common.nav.home}` },
               { id: 'resume', label: `02. ${t.common.nav.resume}` },
-              { id: 'timeline', label: `03. ${t.common.nav.timeline}` },
-              { id: 'project', label: `04. ${t.common.nav.project}` },
-              { id: 'blog', label: `05. ${t.common.nav.blog}` },
-              { id: 'about', label: `06. ${t.common.nav.about}` },
+              { id: 'project', label: `03. ${t.common.nav.project}` },
+              { id: 'blog', label: `04. ${t.common.nav.blog}` },
             ].map((item) => (
               <button
                 key={item.id}
@@ -548,30 +543,6 @@ const App: React.FC = () => {
                   </div>
                   <div className="pt-4 border-t border-[#E5E5E0] mt-4 flex justify-between items-center font-mono text-xs font-bold text-[#CC0000]">
                     <span>{t.home.cards.c2Action}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </div>
-                </article>
-
-                {/* Card 3: To Timeline */}
-                <article
-                  onClick={() => navigateTo('timeline')}
-                  className="border border-[#111111] bg-[#FFFFFF] p-6 hover:bg-[#F9F9F7] transition-all cursor-pointer hard-shadow-hover flex flex-col justify-between"
-                  data-hover="true"
-                  data-cursor="TIMELINE"
-                >
-                  <div>
-                    <span className="font-mono text-[10px] bg-[#111111] text-[#F9F9F7] px-2 py-0.5 uppercase tracking-wider font-bold">
-                      {t.home.cards.c3Kicker}
-                    </span>
-                    <h3 className="font-serif text-2xl font-black text-[#111111] mt-3 mb-2">
-                      {t.home.cards.c3Title}
-                    </h3>
-                    <p className="font-body text-xs text-[#525252] leading-relaxed">
-                      {t.home.cards.c3Desc}
-                    </p>
-                  </div>
-                  <div className="pt-4 border-t border-[#E5E5E0] mt-4 flex justify-between items-center font-mono text-xs font-bold text-[#CC0000]">
-                    <span>{t.home.cards.c3Action}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </article>
@@ -877,255 +848,15 @@ const App: React.FC = () => {
               </div>
             </div>
 
-            {/* Bottom Archival Callout & Direct Link to Timeline */}
-            <div className="border-2 border-[#111111] bg-[#F4F4F0] p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 hard-shadow-sm">
-              <div className="space-y-1.5 max-w-2xl">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 bg-[#CC0000] inline-block" />
-                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#CC0000]">
-                    {t.resume.calloutBadge}
-                  </span>
-                </div>
-                <h3 className="font-serif text-xl sm:text-2xl font-black text-[#111111]">
-                  {t.resume.calloutTitle}
-                </h3>
-                <p className="font-body text-xs sm:text-sm text-[#525252] leading-relaxed">
-                  {t.resume.calloutDesc}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <button
-                  onClick={() => navigateTo('timeline')}
-                  className="bg-[#111111] text-[#F9F9F7] px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest hover:bg-[#CC0000] transition-colors cursor-pointer flex items-center gap-2"
-                  data-hover="true"
-                  data-cursor="TIMELINE"
-                >
-                  <span>{t.resume.calloutBtn}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => window.print()}
-                  className="border border-[#111111] bg-white text-[#111111] px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest hover:bg-[#111111] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
-                >
-                  <Printer className="w-3.5 h-3.5" />
-                  <span>{t.resume.printBtn}</span>
-                </button>
-              </div>
-            </div>
-          </motion.main>
-        )}
-
-        {/* ======================================================
-            PAGE 2: TIMELINE (独立专属编年轨迹与生活足迹档案)
-           ====================================================== */}
-        {currentPage === 'timeline' && (
-          <motion.main
-            key={`page-timeline-${language}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="flex-1 max-w-screen-xl mx-auto px-4 md:px-6 py-10 w-full"
-          >
-            {/* Breadcrumb Header */}
-            <div className="border-b border-[#111111] pb-3 mb-8 flex flex-wrap justify-between items-center text-xs font-mono gap-2">
-              <div className="flex items-center gap-2 font-bold text-[#CC0000] uppercase tracking-widest">
-                <span>{t.timeline.breadcrumb}</span>
-              </div>
-              <div className="flex items-center gap-4 text-[#737373]">
-                <span>{t.timeline.expeditionSpan}</span>
-                <span>|</span>
-                <button
-                  onClick={() => navigateTo('resume')}
-                  className="text-[#111111] hover:text-[#CC0000] font-bold uppercase flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
-                >
-                  <ArrowRight className="w-3.5 h-3.5 rotate-180" />
-                  <span>{t.timeline.backToResume}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Masthead Header */}
-            <div className="border-b-4 border-[#111111] pb-6 mb-8">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <h1 className="font-serif text-4xl sm:text-6xl font-black text-[#111111]">
-                    {t.timeline.mastheadTitle}
-                  </h1>
-                  <p className="font-serif italic text-sm md:text-base text-[#525252] mt-2 max-w-3xl leading-relaxed">
-                    {t.timeline.mastheadSub}
-                  </p>
-                </div>
-
-                {/* Quick Stats Pill */}
-                <div className="border border-[#111111] bg-white p-3 font-mono text-xs hidden sm:flex items-center gap-4 hard-shadow-sm">
-                  <div>
-                    <span className="text-[10px] text-[#737373] block">{t.timeline.totalMilestones}</span>
-                    <span className="font-bold text-base text-[#111111]">{t.timeline.nodesCount}</span>
-                  </div>
-                  <div className="w-px h-8 bg-[#E5E5E0]" />
-                  <div>
-                    <span className="text-[10px] text-[#737373] block">
-                      {language === 'zh' ? '历时年份' : 'TIME SPAN'}
-                    </span>
-                    <span className="font-bold text-base text-[#CC0000]">{t.timeline.timeSpan}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Category Filter Pills */}
-              <div className="flex flex-wrap items-center gap-2 mt-6 pt-4 border-t border-[#E5E5E0]">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#737373] mr-2">
-                  {t.timeline.filterLabel}
-                </span>
-                {[
-                  { id: 'ALL', label: t.timeline.filters.all },
-                  { id: 'Indie Dev', label: t.timeline.filters.indie },
-                  { id: 'Journey', label: t.timeline.filters.journey },
-                  { id: 'Education', label: t.timeline.filters.edu },
-                  { id: 'Volunteer', label: t.timeline.filters.volunteer }
-                ].map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => setTimelineFilter(cat.id)}
-                    className={`font-mono text-xs px-3 py-1 border transition-all cursor-pointer ${
-                      timelineFilter === cat.id
-                        ? 'bg-[#111111] text-[#F9F9F7] border-[#111111] font-bold'
-                        : 'bg-white text-[#111111] border-[#111111] hover:bg-[#F4F4F0]'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Two Column Layout: Timeline vs Competency Matrix */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-              {/* Left 8-Col: Chronological Timeline */}
-              <div className="lg:col-span-8 space-y-8">
-                <div className="border-t border-[#111111] divide-y divide-[#111111]">
-                  {t.timeline.nodes
-                    .filter((node) => timelineFilter === 'ALL' || node.category === timelineFilter)
-                    .map((node) => (
-                      <article key={node.id} className="py-6 space-y-2.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-mono text-xs font-bold bg-[#111111] text-[#F9F9F7] px-2 py-0.5 uppercase tracking-wider">
-                            {node.period}
-                          </span>
-                          <div className="flex items-center gap-3 font-mono text-xs text-[#737373]">
-                            <span className="flex items-center gap-1">
-                              <MapPin className="w-3.5 h-3.5 text-[#CC0000]" />
-                              {node.location}
-                            </span>
-                            {node.tag && (
-                              <span className="border border-[#CC0000] text-[#CC0000] px-1.5 py-0.2 text-[10px] font-bold uppercase">
-                                {node.tag}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        <h4 className="font-serif text-2xl font-bold text-[#111111]">
-                          {node.title}
-                        </h4>
-                        <div className="font-serif italic text-xs text-[#737373]">
-                          {node.organization}
-                        </div>
-
-                        <p className="font-body text-sm text-[#404040] leading-relaxed text-justify">
-                          {node.description}
-                        </p>
-
-                        {node.details && (
-                          <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs text-[#525252]">
-                            {node.details.map((d, idx) => (
-                              <span key={idx} className="border border-[#E5E5E0] bg-[#FFFFFF] px-2 py-0.5">
-                                • {d}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </article>
-                    ))}
-                </div>
-              </div>
-
-              {/* Right 4-Col: Skill Matrix & Language Dossier */}
-              <div className="lg:col-span-4 space-y-8">
-                {/* Snapshot Card */}
-                <div className="border-2 border-[#111111] bg-white p-6 hard-shadow-sm">
-                  <div className="border-b-2 border-[#111111] pb-2 mb-4 font-mono text-xs font-bold uppercase text-[#111111]">
-                    {t.common.essentialVitals}
-                  </div>
-                  <div className="space-y-3 font-mono text-xs">
-                    <div className="flex justify-between border-b border-[#E5E5E0] pb-1.5">
-                      <span className="text-[#737373]">{t.timeline.vitals.nameLabel}</span>
-                      <span className="font-bold">{t.timeline.vitals.nameVal}</span>
-                    </div>
-                    <div className="flex justify-between border-b border-[#E5E5E0] pb-1.5">
-                      <span className="text-[#737373]">{t.timeline.vitals.degreeLabel}</span>
-                      <span className="font-bold">{t.timeline.vitals.degreeVal}</span>
-                    </div>
-                    <div className="flex justify-between border-b border-[#E5E5E0] pb-1.5">
-                      <span className="text-[#737373]">{t.timeline.vitals.gradLabel}</span>
-                      <span className="font-bold">{t.timeline.vitals.gradVal}</span>
-                    </div>
-                    <div className="flex justify-between border-b border-[#E5E5E0] pb-1.5">
-                      <span className="text-[#737373]">{t.timeline.vitals.engLabel}</span>
-                      <span className="font-bold text-[#CC0000]">{t.timeline.vitals.engVal}</span>
-                    </div>
-                    <div className="flex justify-between border-b border-[#E5E5E0] pb-1.5">
-                      <span className="text-[#737373]">{t.timeline.vitals.gerLabel}</span>
-                      <span className="font-bold">{t.timeline.vitals.gerVal}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-[#737373]">{t.timeline.vitals.specLabel}</span>
-                      <span className="font-bold text-[#CC0000]">{t.timeline.vitals.specVal}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Skill Blocks */}
-                <div className="border border-[#111111] bg-white divide-y divide-[#111111]">
-                  {t.timeline.skillGroups.map((group, idx) => (
-                    <div key={idx} className="p-5">
-                      <h5 className="font-serif font-black text-sm text-[#111111] mb-1">
-                        {group.category}
-                      </h5>
-                      <p className="font-body text-[11px] text-[#737373] mb-3 leading-relaxed">
-                        {group.description}
-                      </p>
-                      <div className="space-y-2 font-mono text-xs">
-                        {group.skills.map((s, sIdx) => (
-                          <div key={sIdx} className="flex justify-between items-center">
-                            <span className="font-bold text-[#111111]">{s.name}</span>
-                            <span className="text-[10px] text-[#CC0000] border border-[#CC0000] px-1 py-0.2">
-                              {s.level}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Geographic Footprints Card */}
-                <div className="border border-[#111111] bg-[#FFFFFF] p-6 text-xs font-mono space-y-3">
-                  <div className="font-bold text-[#111111] uppercase border-b border-[#111111] pb-1 mb-2">
-                    {t.timeline.geo.title}
-                  </div>
-                  <div className="space-y-2 text-[#525252]">
-                    {t.timeline.geo.items.map((item, gIdx) => (
-                      <div key={gIdx} className="flex items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-[#CC0000] shrink-0" />
-                        <span><strong>{item.loc}</strong> {item.desc}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
+            {/* Bottom Print Action */}
+            <div className="flex justify-end">
+              <button
+                onClick={() => window.print()}
+                className="border border-[#111111] bg-white text-[#111111] px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest hover:bg-[#111111] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>{t.resume.printBtn}</span>
+              </button>
             </div>
           </motion.main>
         )}
@@ -1144,9 +875,6 @@ const App: React.FC = () => {
           >
             {/* Page Header */}
             <div className="border-b-4 border-[#111111] pb-6 mb-10">
-              <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#CC0000] uppercase tracking-widest mb-1">
-                <span>{t.project.breadcrumb}</span>
-              </div>
               <h1 className="font-serif text-4xl sm:text-6xl font-black text-[#111111]">
                 {t.project.pageTitle}
               </h1>
@@ -1155,8 +883,8 @@ const App: React.FC = () => {
               </p>
             </div>
 
-            {/* 4-Column Newspaper Project Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Adaptive Newspaper Project Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6">
               {t.project.projects.map((proj, idx) => (
                 <ProjectCard
                   key={proj.id}
@@ -1179,12 +907,6 @@ const App: React.FC = () => {
                     {t.project.workflowHeadline}
                   </h3>
                 </div>
-                <button
-                  onClick={() => navigateTo('about')}
-                  className="bg-[#F9F9F7] text-[#111111] px-5 py-2 font-mono text-xs font-bold uppercase hover:bg-[#CC0000] hover:text-white transition-colors shrink-0"
-                >
-                  {t.project.workflowCta}
-                </button>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
@@ -1270,184 +992,6 @@ const App: React.FC = () => {
             </div>
           </motion.main>
         )}
-
-        {/* ======================================================
-            PAGE 5: ABOUT (独立自述与理念档案)
-           ====================================================== */}
-        {currentPage === 'about' && (
-          <motion.main
-            key={`page-about-${language}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="flex-1 max-w-screen-xl mx-auto px-4 md:px-6 py-10 w-full"
-          >
-            {/* Page Breadcrumb Header */}
-            <div className="border-b border-[#111111] pb-3 mb-8 flex justify-between items-center text-xs font-mono">
-              <div className="flex items-center gap-2 font-bold text-[#CC0000] uppercase tracking-widest">
-                <span>{t.about.breadcrumb}</span>
-              </div>
-              <span className="text-[#737373]">{t.about.tagline}</span>
-            </div>
-
-            {/* FAQ SECTION */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 border-b-4 border-[#111111] pb-14 mb-14 items-start">
-              {/* Left Column: Title + Help Center Box */}
-              <div className="lg:col-span-4 space-y-6">
-                <h2 className="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] font-black text-[#111111] leading-[1.05] tracking-tight whitespace-pre-line">
-                  {t.about.faqTitle}
-                </h2>
-
-                <div className="border border-[#111111] bg-[#FFFFFF] p-6 max-w-sm hard-shadow-sm">
-                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#111111] block mb-2">
-                    {t.about.helpKicker}
-                  </span>
-                  <p className="font-body text-xs text-[#525252] leading-relaxed mb-4">
-                    {t.about.helpDesc}
-                  </p>
-                  <button
-                    onClick={handleCopyEmail}
-                    className="text-[#CC0000] font-mono text-xs font-bold hover:underline flex items-center gap-1 cursor-pointer p-0 bg-transparent border-none"
-                    data-hover="true"
-                    data-cursor="CONTACT"
-                  >
-                    <span>{copiedEmail ? t.common.copied : t.about.helpCta}</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Right Column: Newsprint Accordion List */}
-              <div className="lg:col-span-8 border-t border-[#111111]">
-                {t.about.faqs.map((faq, idx) => {
-                  const isOpen = openFaqIndex === idx;
-                  return (
-                    <div key={idx} className="border-b border-[#111111]">
-                      <button
-                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                        className="w-full py-5 text-left flex justify-between items-center gap-4 bg-transparent border-none cursor-pointer group"
-                        data-hover="true"
-                        data-cursor="TOGGLE"
-                      >
-                        <div className="flex-1">
-                          <span className="font-serif text-lg md:text-xl font-bold text-[#111111] group-hover:text-[#CC0000] transition-colors leading-snug block">
-                            {faq.q}
-                          </span>
-                          <span className="font-serif italic text-xs text-[#737373] mt-1 block">
-                            {faq.sub}
-                          </span>
-                        </div>
-
-                        {/* Plus/Minus Icon */}
-                        <div className="border border-[#111111] w-7 h-7 flex items-center justify-center shrink-0 bg-white group-hover:bg-[#111111] group-hover:text-[#F9F9F7] transition-all">
-                          {isOpen ? (
-                            <Minus className="w-4 h-4" />
-                          ) : (
-                            <Plus className="w-4 h-4" />
-                          )}
-                        </div>
-                      </button>
-
-                      {/* Expandable Answer */}
-                      <AnimatePresence>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="pb-5 font-body text-sm text-[#404040] leading-relaxed border-t border-[#E5E5E0] pt-3 text-justify">
-                              {faq.a}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Editorial Long-form Layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-              {/* Left 8-Col Narrative */}
-              <div className="lg:col-span-8 space-y-8 font-body text-base text-[#111111] leading-relaxed text-justify">
-                <div className="border-b-2 border-[#111111] pb-3 mb-6">
-                  <h3 className="font-serif text-2xl font-black">
-                    {t.about.storyHeadline}
-                  </h3>
-                </div>
-
-                <p className="drop-cap">
-                  {t.about.p1}
-                </p>
-
-                <p>
-                  {t.about.p2}
-                </p>
-
-                {/* Inverted Callout: Why AI-Augmented */}
-                <div className="p-6 bg-[#111111] text-[#F9F9F7] border border-[#111111] space-y-3">
-                  <span className="editorial-stamp">
-                    {t.about.manifestoBadge}
-                  </span>
-                  <h4 className="font-serif text-xl font-bold text-white">
-                    {t.about.manifestoHeadline}
-                  </h4>
-                  <p className="font-body text-xs text-[#D4D4D4] leading-relaxed">
-                    {t.about.manifestoBody}
-                  </p>
-                </div>
-
-                <p>
-                  {t.about.p3}
-                </p>
-              </div>
-
-              {/* Right 4-Col Quick Facts & Contact Form */}
-              <div className="lg:col-span-4 space-y-8">
-                <div className="border-2 border-[#111111] bg-white p-6 hard-shadow-sm">
-                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#CC0000] block mb-2">
-                    {t.about.connectKicker}
-                  </span>
-                  <h4 className="font-serif text-2xl font-black mb-3">{t.about.connectHeadline}</h4>
-                  <p className="font-body text-xs text-[#525252] leading-relaxed mb-6">
-                    {t.about.connectSub}
-                  </p>
-
-                  <div className="space-y-3 font-mono text-xs">
-                    <button
-                      onClick={handleCopyEmail}
-                      className="w-full bg-[#111111] text-[#F9F9F7] py-3 text-center font-bold tracking-widest uppercase hover:bg-[#CC0000] transition-colors"
-                      data-hover="true"
-                    >
-                      {copiedEmail ? t.common.copied : t.common.copyEmail}
-                    </button>
-
-                    <a
-                      href="mailto:r.s.he477@gmail.com"
-                      className="w-full border border-[#111111] py-3 text-center block font-bold tracking-widest uppercase hover:bg-[#111111] hover:text-[#F9F9F7] transition-all"
-                      data-hover="true"
-                    >
-                      r.s.he477@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="border border-[#111111] bg-[#FFFFFF] p-6 text-xs font-mono space-y-2 text-[#525252]">
-                  <div className="font-bold text-[#111111] uppercase border-b border-[#111111] pb-1 mb-2">
-                    {t.about.statusKicker}
-                  </div>
-                  {t.about.statusItems.map((st, stIdx) => (
-                    <p key={stIdx}>{st}</p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.main>
-        )}
       </AnimatePresence>
 
       {/* ========================================================
@@ -1467,17 +1011,11 @@ const App: React.FC = () => {
             <button onClick={() => navigateTo('resume')} className="hover:text-[#CC0000] uppercase font-bold">
               {t.common.nav.resume}
             </button>
-            <button onClick={() => navigateTo('timeline')} className="hover:text-[#CC0000] uppercase font-bold">
-              {t.common.nav.timeline}
-            </button>
             <button onClick={() => navigateTo('project')} className="hover:text-[#CC0000] uppercase font-bold">
               {t.common.nav.project}
             </button>
             <button onClick={() => navigateTo('blog')} className="hover:text-[#CC0000] uppercase font-bold">
               {t.common.nav.blog}
-            </button>
-            <button onClick={() => navigateTo('about')} className="hover:text-[#CC0000] uppercase font-bold">
-              {t.common.nav.about}
             </button>
           </div>
         </div>
@@ -1577,6 +1115,36 @@ const App: React.FC = () => {
                       ))}
                     </div>
                   </div>
+
+                  {selectedProject.archiveVersions && selectedProject.archiveVersions.length > 0 && (
+                    <div>
+                      <h5 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
+                        {language === 'zh' ? '版本演进与技术选型' : language === 'de' ? 'VERSIONSHISTORIE & TECH-STACK' : 'ARCHIVE EVOLUTION & TECH STACK'}
+                      </h5>
+                      <div className="overflow-x-auto border border-[#111111]">
+                        <table className="w-full text-left border-collapse font-mono text-[11px]">
+                          <thead>
+                            <tr className="bg-[#111111] text-[#F9F9F7]">
+                              <th className="p-2 border-r border-[#333333] whitespace-nowrap">{language === 'zh' ? '时间' : language === 'de' ? 'Zeit' : 'Period'}</th>
+                              <th className="p-2 border-r border-[#333333] whitespace-nowrap">{language === 'zh' ? '阶段' : language === 'de' ? 'Phase' : 'Stage'}</th>
+                              <th className="p-2 border-r border-[#333333]">{language === 'zh' ? '技术选型' : language === 'de' ? 'Tech-Stack' : 'Tech Stack'}</th>
+                              <th className="p-2">{language === 'zh' ? '核心点' : language === 'de' ? 'Kernpunkte' : 'Highlights'}</th>
+                            </tr>
+                          </thead>
+                          <tbody className="font-body text-xs text-[#262626] bg-white">
+                            {selectedProject.archiveVersions.map((ver, vIdx) => (
+                              <tr key={vIdx} className="border-t border-[#E5E5E0] hover:bg-[#F9F9F7]">
+                                <td className="p-2 border-r border-[#E5E5E0] font-mono text-[11px] whitespace-nowrap text-[#525252]">{ver.period}</td>
+                                <td className="p-2 border-r border-[#E5E5E0] font-bold whitespace-nowrap">{ver.stage}</td>
+                                <td className="p-2 border-r border-[#E5E5E0] text-[#CC0000] font-mono text-[11px]">{ver.tech}</td>
+                                <td className="p-2">{ver.core}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="pt-2 flex flex-wrap gap-1.5">
                     {selectedProject.stack.map((s, sIdx) => (

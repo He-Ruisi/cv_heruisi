@@ -315,20 +315,26 @@ export const de: TranslationData = {
       projects: [
         {
           id: 'neinote',
-          name: 'Neinote · Twiggo',
-          subtitle: 'Twiggo · Neinote — Wo jedes kleine Detail zum Leben selbst zusammenfließt',
+          name: 'Neinote · Twiggo (枝络)',
+          subtitle: 'Twiggo (枝络) · Neinote — Capture, Connect, Convey',
           category: 'Productivity',
-          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Twiggo', 'Claude Code'],
+          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Twiggo', 'AI-Augmented'],
           badge: 'GO + REACT',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Twiggo ist ein Kernmodul von Neinote, das alle kleinen Details zum Leben selbst zusammenführt — besuchen Sie den Link für Details.',
-          description: 'Als wichtiges Modul von Neinote konzentriert sich Twiggo darauf, die feinen Details des Alltags einzufangen und zu verbinden. Besuchen Sie die Twiggo · Neinote Seite über den Link, um alle Details zu entdecken.',
-          aiWorkflow: 'Erstellt mit Claude Code und Antigravity. Ich definierte Domänenmodelle, Schnittstellen und Architektur; KI implementierte den Go-Speicherdienst und das React-Interface.',
+          summary: 'Twiggo (枝络) ist ein Kernmodul von Neinote mit dem Ziel Capture, Connect, Convey — Alltagsdetails zu einem lebendigen Wissensnetz verbinden.',
+          description: 'Das Gesamtziel von Neinote + Twiggo (枝络) ist Capture, Connect und Convey. Twiggo erfasst und verknüpft flüchtige Gedanken und Alltagsdetails zu einem strukturierten, vermittelbaren Wissenssystem.',
+          aiWorkflow: 'Mensch-KI-Kollaboration über IDE, CLI und Web: ca. 70 % Google, 20 % ChatGPT, 10 % Anthropic. Ich leitete Architektur und Tech-Stack-Evolution; KI unterstützte Prototyping und Full-Stack-Umsetzung.',
           highlights: [
-            'Twiggo-Kernmodul: Wo jedes kleine Detail zum Leben selbst zusammenfließt',
-            'Verzögerungsfreie globale Blitz-Eingabe',
-            'Kontextbezogene Ordnung ohne digitales Chaos',
+            'Kernziel: Vollständiger Capture · Connect · Convey Wissenskreislauf',
+            'Twiggo (枝络): Verzögerungsfreie Erfassung & kontextbezogene Verknüpfung',
+            'Evolution über mehrere Stacks (Vue → Flutter → Tauri → React/Go)',
             'Besuchen Sie twiggo.tcommon.top für alle Details'
+          ],
+          archiveVersions: [
+            { period: '2025.11', stage: 'Frühphase / newNein', tech: 'Vue 3 → React + Supabase', core: 'Karten-MVP, Multi-View & Markdown-Editor-Prototyp' },
+            { period: '2025.11 - 12', stage: 'BnX / Twigote', tech: 'Flutter Desktop + Drift/SQLite', core: '3-Spalten-Shell, Baum-Outliner & 3D-Galaxie-Graph' },
+            { period: '2026.01', stage: 'Neinote X', tech: 'Tauri + React 19 + TipTap + Orama', core: 'MathLive-Formeln, PDF-Annotation, MinerU & lokales RAG' },
+            { period: '2026.04', stage: 'block-os / blockos_new', tech: 'React 19 + Tailwind v4 + Supabase/CF', core: 'Block-KI-Workspace, InlineAI & Plugin-Architektur' }
           ],
           link: 'https://twiggo.tcommon.top/',
           status: 'Active Dev'
