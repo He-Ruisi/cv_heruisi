@@ -595,20 +595,22 @@ const App: React.FC = () => {
                     <h2 className="text-3xl sm:text-4xl font-normal tracking-wide text-[#111111]">
                       {t.resume.latex.name}
                     </h2>
-                    <div className="mt-2 space-y-1 font-mono text-xs text-[#333333]">
-                      <div className="flex items-center gap-2">
-                        <Mail className="w-3.5 h-3.5 text-[#555555]" />
-                        <a href="mailto:r.s.he477@gmail.com" className="hover:underline">r.s.he477@gmail.com</a>
+                    <div className="mt-2 space-y-1.5 font-mono text-xs text-[#333333]">
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                        <div className="flex items-center gap-1.5">
+                          <Mail className="w-3.5 h-3.5 text-[#555555]" />
+                          <a href="mailto:r.s.he477@gmail.com" className="hover:underline">r.s.he477@gmail.com</a>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[10px] font-bold">☎</span>
+                          <span>{t.resume.latex.phone}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-[#555555]" />
+                          <span>{t.resume.latex.country}</span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold">☎</span>
-                        <span>{t.resume.latex.phone}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-[#555555]" />
-                        <span>{t.resume.latex.country}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5">
                         <Globe className="w-3.5 h-3.5 text-[#555555]" />
                         <a href="https://cv-ruisi.tcommon.top/" target="_blank" rel="noopener noreferrer" className="hover:underline">
                           https://cv-ruisi.tcommon.top/
@@ -695,46 +697,55 @@ const App: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Skills Section */}
-                      <div>
-                        <h4 className="font-mono text-xs font-black uppercase tracking-wider border-b border-[#111111] pb-1 mb-2 text-[#111111]">
-                          {t.resume.latex.skillsTitle}
-                        </h4>
-                        <div className="space-y-1.5 text-[11px] text-[#444444]">
-                          <div>
-                            <span className="font-bold text-[#111111]">{t.resume.latex.techLabel}</span> Flutter, Go, Java, MATLAB, Python, React, Scheme, TypeScript
-                          </div>
-                          <div>
-                            <span className="font-bold text-[#111111]">{t.resume.latex.langLabel}</span> {t.resume.latex.langVal}
+                      {/* Skills & Projects (Two columns on print) */}
+                      <div className="space-y-5 print:space-y-0 print:grid print:grid-cols-2 print:gap-6 print:items-start">
+                        {/* Skills Section */}
+                        <div>
+                          <h4 className="font-mono text-xs font-black uppercase tracking-wider border-b border-[#111111] pb-1 mb-2 text-[#111111]">
+                            {t.resume.latex.skillsTitle}
+                          </h4>
+                          <div className="space-y-1.5 text-[11px] text-[#444444]">
+                            <div>
+                              <span className="font-bold text-[#111111]">{t.resume.latex.techLabel}</span> Flutter, Go, Java, MATLAB, Python, React, Scheme, TypeScript
+                            </div>
+                            <div>
+                              <span className="font-bold text-[#111111]">{t.resume.latex.langLabel}</span> {t.resume.latex.langVal}
+                            </div>
                           </div>
                         </div>
-                      </div>
 
-                      {/* Projects Section */}
-                      <div>
-                        <h4 className="font-mono text-xs font-black uppercase tracking-wider border-b border-[#111111] pb-1 mb-2 text-[#111111]">
-                          {t.resume.latex.hobbiesTitle}
-                        </h4>
-                        <div className="grid grid-cols-2 gap-3 pt-1">
-                          {t.project.projects.map((proj) => (
-                            <button
-                              key={proj.id}
-                              onClick={() => navigateTo('project')}
-                              className="flex items-center gap-2 text-left group cursor-pointer bg-transparent border-none p-0"
-                            >
-                              <img
-                                src={proj.id === 'neinote' ? '/twiggo-logo.jpg' : '/amass-logo.jpg'}
-                                alt={proj.name}
-                                className="w-7 h-7 object-cover border border-[#111111] shrink-0"
-                              />
-                              <span className="font-mono text-[11px] font-bold text-[#111111] group-hover:text-[#CC0000] group-hover:underline leading-tight">
-                                {proj.name}
-                              </span>
-                            </button>
-                          ))}
+                        {/* Projects Section */}
+                        <div>
+                          <h4 className="font-mono text-xs font-black uppercase tracking-wider border-b border-[#111111] pb-1 mb-2 text-[#111111]">
+                            {t.resume.latex.hobbiesTitle}
+                          </h4>
+                          <div className="grid grid-cols-2 gap-3 pt-1">
+                            {t.project.projects.map((proj) => (
+                              <a
+                                key={proj.id}
+                                href={proj.liveDemo || proj.link || '#project'}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 text-left group cursor-pointer no-underline"
+                              >
+                                <img
+                                  src={proj.id === 'neinote' ? '/twiggo-logo.jpg' : '/amass-logo.jpg'}
+                                  alt={proj.name}
+                                  className="w-7 h-7 object-cover border border-[#111111] shrink-0"
+                                />
+                                <span className="font-mono text-[11px] font-bold text-[#111111] group-hover:text-[#CC0000] group-hover:underline leading-tight">
+                                  {proj.name}
+                                </span>
+                              </a>
+                            ))}
+                          </div>
                         </div>
                       </div>
                     </div>
+                  </div>
+                  {/* Print-only Footer Note */}
+                  <div className="hidden print:block mt-4 pt-2 border-t border-[#E5E5E0] text-center font-mono text-[10px] text-[#737373]">
+                    本简历由网站 <a href="https://cv-ruisi.tcommon.top/" className="underline text-[#111111]">https://cv-ruisi.tcommon.top</a> 提供，更多详情请查看网址。
                   </div>
                 </div>
 
