@@ -113,7 +113,7 @@ export const de: TranslationData = {
       printBtn: 'LEBENSLAUF DRUCKEN',
       latex: {
         name: 'Ruisi HE',
-        phone: '+86 15815548345',
+        phone: '+86 17785727597',
         country: 'VR China (P. R. China)',
         expTitle: 'ERFAHRUNG & PRAXIS',
         davinciTitle: '• Da Vinci Challenge Camp - Winter 2019',

@@ -112,7 +112,7 @@ export const zh: TranslationData = {
       printBtn: '打印简历',
       latex: {
         name: '何瑞斯 (Ruisi HE)',
-        phone: '+86 15815548345',
+        phone: '+86 17785727597',
         country: '中国',
         expTitle: '实践经历',
         davinciTitle: '• 达芬奇挑战营 (2019冬令营)',
