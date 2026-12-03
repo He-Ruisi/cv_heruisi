@@ -319,7 +319,7 @@ export const en: TranslationData = {
           subtitle: 'Twiggo (枝络) · Neinote — Capture, Connect, Convey',
           category: 'Productivity',
           stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Wails3', 'MyGo', 'Twiggo', 'AI-Augmented'],
-          badge: 'GO + REACT',
+          badge: 'Capture, Connect, Convey',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
           summary: 'Twiggo (枝络) is a core module of Neinote aimed at Capture, Connect, and Convey — turning scattered details into a cohesive narrative.',
           description: 'The overarching goal of Neinote + Twiggo (枝络) is to achieve Capture, Connect, and Convey. Twiggo focuses on capturing and connecting everyday sparks and fragments, transforming them into structured, expressible personal knowledge.',
@@ -337,7 +337,7 @@ export const en: TranslationData = {
             { period: '2026.04', stage: 'block-os / blockos_new', tech: 'React 19 + Tailwind v4 + Supabase/CF', core: 'Block-level AI workspace, InlineAI & plugin architecture' }
           ],
           link: 'https://twiggo.tcommon.top/',
-          status: 'Active Dev'
+          status: 'Live Website'
         },
         {
           id: 'accum',
@@ -345,7 +345,7 @@ export const en: TranslationData = {
           subtitle: 'Cross-platform Flutter life-enhancing app for asset & item organization',
           category: 'Utility',
           stack: ['Flutter', 'Dart', 'Cross-Platform', 'Asset Storage', 'Minimalist UI'],
-          badge: 'FLUTTER',
+          badge: 'Manage your life, not just assets',
           image: '/amass-logo.jpg',
           summary: 'A cross-platform Flutter app centered on asset organization, built for silky-smooth, simple, and direct interaction.',
           description: 'Amass (禾只) is a cross-platform life-enhancing application built with Flutter, focusing on personal asset and item organization. Stripping away complex hierarchies and forms, it delivers intuitive gestures and silky-smooth animations so every entry, categorization, and lookup feels effortless.',
@@ -357,7 +357,7 @@ export const en: TranslationData = {
             'Restrained, focused UI aesthetic for everyday clarity'
           ],
           liveDemo: 'https://amass-demo.tcommon.top/',
-          status: 'Active Dev'
+          status: 'Demo'
         }
       ],
       workflowBadge: 'WORKFLOW STATEMENT',

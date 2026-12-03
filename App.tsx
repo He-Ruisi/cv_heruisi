@@ -21,6 +21,7 @@ import {
   Menu, 
   Languages, 
   MapPin, 
+  Globe,
   GraduationCap, 
   Feather, 
   ArrowUpRight,
@@ -433,60 +434,21 @@ const App: React.FC = () => {
                         </div>
                       </div>
                     </div>
-
-                    {/* Advertisement Slot */}
-                    <div className="p-6 md:p-8 border border-[#111111] bg-[#FFFFFF]">
-                      <span className="font-mono text-[10px] text-[#737373] uppercase tracking-widest block text-center mb-2">
-                        {t.home.advertKicker}
-                      </span>
-                      <div 
-                        onClick={() => {
-                          const chatBtn = document.querySelector('[data-cursor="TELEGRAPH"]') as HTMLElement;
-                          if (chatBtn) chatBtn.click();
-                        }}
-                        className="w-full bg-[#111111] border-2 border-[#111111] h-36 flex flex-col items-center justify-center cursor-pointer hover:bg-black transition-all group"
-                        data-hover="true"
-                        data-cursor="TELEGRAPH"
-                      >
-                        <div className="text-white group-hover:scale-110 transition-transform">
-                          <svg 
-                            viewBox="0 0 24 24" 
-                            fill="none" 
-                            stroke="currentColor" 
-                            strokeWidth="1.75" 
-                            className="w-10 h-10 text-white"
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
-                          </svg>
-                        </div>
-                        <span className="font-mono text-[10px] text-[#A3A3A3] mt-2 tracking-widest uppercase group-hover:text-white text-center px-4">
-                          {t.home.advertTitle}
-                        </span>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
             </section>
 
-            {/* Breaking News Ticker */}
-            <div className="bg-[#111111] text-[#F9F9F7] py-2.5 overflow-hidden border-b border-[#111111]">
-              <motion.div
-                className="flex w-fit will-change-transform"
-                animate={{ x: '-50%' }}
-                transition={{ duration: 35, repeat: Infinity, ease: 'linear' }}
-              >
-                {[0, 1].map((key) => (
-                  <div key={key} className="flex whitespace-nowrap shrink-0">
-                    {t.ticker.map((text, i) => (
-                      <span key={i} className="text-xs font-mono font-bold tracking-widest px-6 flex items-center gap-3">
-                        <span className="w-2 h-2 bg-[#CC0000] inline-block" />
-                        {text}
-                      </span>
-                    ))}
-                  </div>
+            {/* Breaking News Bar */}
+            <div className="bg-[#111111] text-[#F9F9F7] py-2.5 px-4 border-b border-[#111111]">
+              <div className="max-w-screen-xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+                {t.ticker.slice(0, 4).map((text, i) => (
+                  <span key={i} className="text-xs font-mono font-bold tracking-widest flex items-center gap-2.5">
+                    <span className="w-1.5 h-1.5 bg-[#CC0000] inline-block shrink-0" />
+                    {text}
+                  </span>
                 ))}
-              </motion.div>
+              </div>
             </div>
 
             {/* Frontpage Section Previews (四版要闻推荐网格) */}
@@ -646,6 +608,12 @@ const App: React.FC = () => {
                         <MapPin className="w-3.5 h-3.5 text-[#555555]" />
                         <span>{t.resume.latex.country}</span>
                       </div>
+                      <div className="flex items-center gap-2">
+                        <Globe className="w-3.5 h-3.5 text-[#555555]" />
+                        <a href="https://cv-ruisi.tcommon.top/#/" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                          https://cv-ruisi.tcommon.top/#/
+                        </a>
+                      </div>
                     </div>
                   </div>
 
@@ -774,7 +742,7 @@ const App: React.FC = () => {
               </div>
 
               {/* RIGHT COLUMN: 4 VALUE PILLARS */}
-              <div className="lg:col-span-6 space-y-6 lg:pl-4">
+              <div className="lg:col-span-6 space-y-6 lg:pl-4 print:hidden">
                 {/* Top Label */}
                 <div className="border-b border-[#111111] pb-1 w-fit">
                   <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#111111]">
@@ -846,17 +814,6 @@ const App: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* Bottom Print Action */}
-            <div className="flex justify-end">
-              <button
-                onClick={() => window.print()}
-                className="border border-[#111111] bg-white text-[#111111] px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest hover:bg-[#111111] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span>{t.resume.printBtn}</span>
-              </button>
             </div>
           </motion.main>
         )}

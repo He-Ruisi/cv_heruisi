@@ -319,7 +319,7 @@ export const de: TranslationData = {
           subtitle: 'Twiggo (枝络) · Neinote — Capture, Connect, Convey',
           category: 'Productivity',
           stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Wails3', 'MyGo', 'Twiggo', 'AI-Augmented'],
-          badge: 'GO + REACT',
+          badge: 'Capture, Connect, Convey',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
           summary: 'Twiggo (枝络) ist ein Kernmodul von Neinote mit dem Ziel Capture, Connect, Convey — Alltagsdetails zu einem lebendigen Wissensnetz verbinden.',
           description: 'Das Gesamtziel von Neinote + Twiggo (枝络) ist Capture, Connect und Convey. Twiggo erfasst und verknüpft flüchtige Gedanken und Alltagsdetails zu einem strukturierten, vermittelbaren Wissenssystem.',
@@ -337,7 +337,7 @@ export const de: TranslationData = {
             { period: '2026.04', stage: 'block-os / blockos_new', tech: 'React 19 + Tailwind v4 + Supabase/CF', core: 'Block-KI-Workspace, InlineAI & Plugin-Architektur' }
           ],
           link: 'https://twiggo.tcommon.top/',
-          status: 'Active Dev'
+          status: 'Live-Website'
         },
         {
           id: 'accum',
@@ -345,7 +345,7 @@ export const de: TranslationData = {
           subtitle: 'Plattformübergreifende Flutter-App zur Vermögens- und Gegenstandsordnung',
           category: 'Utility',
           stack: ['Flutter', 'Dart', 'Cross-Platform', 'Ordnung', 'Minimalist UI'],
-          badge: 'FLUTTER',
+          badge: 'Verwalte dein Leben, nicht nur Vermögen',
           image: '/amass-logo.jpg',
           summary: 'Eine plattformübergreifende Flutter-App für Vermögens- und Gegenstandsordnung mit seidenweicher, einfacher und direkter Interaktion.',
           description: 'Amass (禾只) ist eine mit Flutter entwickelte plattformübergreifende App zur Verbesserung des Alltags durch klare Ordnung von Vermögenswerten und Gegenständen. Mit intuitiven Gesten und flüssigen Animationen wird jede Erfassung und Suche mühelos.',
@@ -357,7 +357,7 @@ export const de: TranslationData = {
             'Reduziertes, fokussiertes Design für den Alltag'
           ],
           liveDemo: 'https://amass-demo.tcommon.top/',
-          status: 'Active Dev'
+          status: 'Demo'
         }
       ],
       workflowBadge: 'ARBEITSWEISE',

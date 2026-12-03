@@ -10,7 +10,7 @@ export const zh: TranslationData = {
       subscribe: '联系我',
       copied: '已复制',
       copyEmail: '复制邮箱',
-      print: '打印版面',
+      print: '打印简历',
       printDossier: '打印简历',
       contactSupport: '电报专线 →',
       close: '关闭',
@@ -318,7 +318,7 @@ export const zh: TranslationData = {
           subtitle: 'Twiggo（枝络）· Neinote — Capture, Connect, Convey',
           category: '效率工具',
           stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Wails3', 'MyGo', 'Twiggo（枝络）', '人机协同'],
-          badge: '全栈工程',
+          badge: 'Capture, Connect, Convey',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
           summary: 'Twiggo（枝络）是 Neinote 体系的核心模块，围绕 Capture、Connect、Convey 目标，让细枝末节汇聚成个人生活脉络。',
           description: '整个 Neinote + Twiggo（枝络）项目的核心目标是实现 Capture（捕捉）、Connect（连接）、Convey（表达/传递）的闭环。枝络专注于捕捉与串联日常的每一处细枝末节，打破碎片闪念堆积的死角，将其内化为可表达、可传递的个人知识与生活脉络。',
@@ -336,7 +336,7 @@ export const zh: TranslationData = {
             { period: '2026.04', stage: 'block-os / blockos_new', tech: 'React 19 + Tailwind v4 + Supabase/CF', core: '块级 AI 工作台、InlineAI 与插件化探索' }
           ],
           link: 'https://twiggo.tcommon.top/',
-          status: '积极推进'
+          status: '上线官网'
         },
         {
           id: 'accum',
@@ -344,7 +344,7 @@ export const zh: TranslationData = {
           subtitle: '基于 Flutter 开发的跨平台资产收纳整理与生活增强软件',
           category: '生活实用',
           stack: ['Flutter', 'Dart', '跨平台', '资产收纳', '极简交互'],
-          badge: 'Flutter 跨平台',
+          badge: '管理你的生活，不只是资产',
           image: '/amass-logo.jpg',
           summary: '以资产收纳整理为核心的跨平台生活增强软件，追求丝滑、简单、直接的交互体验。',
           description: 'Amass（禾只）是一款使用 Flutter 打造的跨平台生活增强软件，聚焦于个人资产与日常物件的收纳整理。剥离冗余复杂的层级与表单，以直觉化的手势与丝滑流畅的动效，让每一次录入、归类与查找都简单直接，帮助你在数字与物理空间中建立清晰的生活秩序。',
@@ -356,7 +356,7 @@ export const zh: TranslationData = {
             '极简美学：克制专注的界面设计，回归生活整理本身'
           ],
           liveDemo: 'https://amass-demo.tcommon.top/',
-          status: '积极推进'
+          status: 'Demo'
         }
       ],
       workflowBadge: '开发范式',

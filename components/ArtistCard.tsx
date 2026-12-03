@@ -6,7 +6,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Project } from '../types';
-import { ArrowUpRight, Cpu } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Language } from '../translations';
 
 interface ProjectCardProps {
@@ -42,9 +42,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, index, lang
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#CC0000] border border-[#CC0000] px-1.5 py-0.5 font-bold flex items-center gap-1">
-            <Cpu className="w-3 h-3 text-[#CC0000]" />
-            {language === 'zh' ? '人机协同' : 'AI-Augmented'}
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#CC0000] border border-[#CC0000] px-1.5 py-0.5 font-bold">
+            {project.status}
           </span>
           <div className="w-6 h-6 border border-[#111111] flex items-center justify-center text-[#111111] group-hover:bg-[#111111] group-hover:text-[#F9F9F7] transition-colors">
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -99,10 +98,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, index, lang
             ))}
           </div>
 
-          <div className="flex justify-between items-center text-[10px] font-mono text-[#737373]">
-            <span>{language === 'zh' ? `状态: ${project.status}` : `STATUS: ${project.status.toUpperCase()}`}</span>
+          <div className="flex justify-end items-center text-[10px] font-mono">
             <span className="text-[#CC0000] font-bold group-hover:underline">
-              {language === 'zh' ? '查阅简报 →' : 'Read Dossier →'}
+              {project.liveDemo
+                ? 'Live Demo →'
+                : project.link
+                ? (language === 'zh' ? '访问官网 →' : 'Visit Site →')
+                : (language === 'zh' ? '查看详情 →' : 'View Details →')}
             </span>
           </div>
         </div>
