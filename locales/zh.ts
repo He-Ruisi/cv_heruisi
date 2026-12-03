@@ -7,7 +7,7 @@ export const zh: TranslationData = {
     common: {
       vol: '第一卷',
       edition: '2026年版 · 独立自留地',
-      subscribe: '关注自留地',
+      subscribe: '联系我',
       copied: '已复制',
       copyEmail: '复制邮箱',
       print: '打印版面',
@@ -317,7 +317,7 @@ export const zh: TranslationData = {
           name: 'Neinote · Twiggo（枝络）',
           subtitle: 'Twiggo（枝络）· Neinote — Capture, Connect, Convey',
           category: '效率工具',
-          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Twiggo（枝络）', '人机协同'],
+          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Wails3', 'MyGo', 'Twiggo（枝络）', '人机协同'],
           badge: '全栈工程',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
           summary: 'Twiggo（枝络）是 Neinote 体系的核心模块，围绕 Capture、Connect、Convey 目标，让细枝末节汇聚成个人生活脉络。',
@@ -350,12 +350,11 @@ export const zh: TranslationData = {
           description: 'Amass（禾只）是一款使用 Flutter 打造的跨平台生活增强软件，聚焦于个人资产与日常物件的收纳整理。剥离冗余复杂的层级与表单，以直觉化的手势与丝滑流畅的动效，让每一次录入、归类与查找都简单直接，帮助你在数字与物理空间中建立清晰的生活秩序。',
           aiWorkflow: '借助 AI 协同打磨 Flutter 跨平台状态管理与手势动效细节，在保持代码简洁的同时，确保多端一致的丝滑帧率与响应速度。',
           highlights: [
-            'Flutter 跨平台原生级体验，多端一致流畅运行',
-            '以资产收纳整理为核心，清晰掌握个人物件与资产状态',
-            '丝滑、简单、直接的交互设计，零学习成本上手',
-            '克制专注的界面美学，回归生活整理本身'
+            '跨端体验：Flutter 原生级构建，多端一致流畅运行',
+            '资产收纳：以个人物件管理为核心，清晰掌握资产状态',
+            '直觉交互：丝滑、简单、直接的操作，零学习成本上手',
+            '极简美学：克制专注的界面设计，回归生活整理本身'
           ],
-          link: 'https://github.com/ruisihe/tahx',
           liveDemo: 'https://amass-demo.tcommon.top/',
           status: '积极推进'
         }

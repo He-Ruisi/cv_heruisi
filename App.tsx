@@ -219,16 +219,16 @@ const App: React.FC = () => {
                 </button>
               </div>
 
-              {/* Subscribe Action Button */}
-              <button
-                onClick={handleCopyEmail}
-                className="bg-[#111111] text-[#F9F9F7] px-4 py-1.5 font-mono text-xs font-bold tracking-widest uppercase hover:bg-[#CC0000] transition-colors cursor-pointer hidden sm:block"
+              {/* Contact Action Button */}
+              <a
+                href="mailto:r.s.he477@gmail.com"
+                className="bg-[#111111] text-[#F9F9F7] px-4 py-1.5 font-mono text-xs font-bold tracking-widest uppercase hover:bg-[#CC0000] transition-colors cursor-pointer hidden sm:inline-block"
                 data-hover="true"
-                data-cursor="SUBSCRIBE"
-                aria-label="Subscribe & Contact"
+                data-cursor="CONTACT"
+                aria-label="Contact via Email"
               >
-                {copiedEmail ? t.common.copied : t.common.subscribe}
-              </button>
+                {t.common.subscribe}
+              </a>
 
               {/* Mobile Hamburger Menu Toggle */}
               <button
@@ -734,7 +734,7 @@ const App: React.FC = () => {
                         </h4>
                         <div className="space-y-1.5 text-[11px] text-[#444444]">
                           <div>
-                            <span className="font-bold text-[#111111]">{t.resume.latex.techLabel}</span> Python, Go, React, MATLAB, Java, Scheme
+                            <span className="font-bold text-[#111111]">{t.resume.latex.techLabel}</span> Flutter, Go, Java, MATLAB, Python, React, Scheme, TypeScript
                           </div>
                           <div>
                             <span className="font-bold text-[#111111]">{t.resume.latex.langLabel}</span> {t.resume.latex.langVal}
@@ -1079,6 +1079,37 @@ const App: React.FC = () => {
                       <span className="font-bold text-[#CC0000]">{selectedProject.status}</span>
                     </div>
                   </div>
+                  {(selectedProject.link || selectedProject.liveDemo) && (
+                    <div className="mt-4 pt-3 border-t border-[#111111] flex flex-wrap gap-2.5 items-center">
+                      {selectedProject.liveDemo && (
+                        <a
+                          href={selectedProject.liveDemo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-[#CC0000] text-[#F9F9F7] hover:bg-[#111111] px-4 py-2 font-mono text-xs font-bold tracking-wider transition-colors hard-shadow-sm cursor-pointer min-h-[38px]"
+                          data-hover="true"
+                          data-cursor="DEMO"
+                        >
+                          <span>LIVE DEMO</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      {selectedProject.link && (
+                        <a
+                          href={selectedProject.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-[#111111] text-[#F9F9F7] hover:bg-[#CC0000] px-4 py-2 font-mono text-xs font-bold tracking-wider transition-colors hard-shadow-sm cursor-pointer min-h-[38px]"
+                          data-hover="true"
+                          data-cursor="GITHUB"
+                        >
+                          <Code2 className="w-4 h-4" />
+                          <span>{t.common.viewRepo || (language === 'zh' ? '访问仓库 →' : 'VIEW REPOSITORY →')}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="md:col-span-7 space-y-4">
@@ -1156,43 +1187,6 @@ const App: React.FC = () => {
                       </span>
                     ))}
                   </div>
-
-                  {(selectedProject.link || selectedProject.liveDemo) && (
-                    <div className="pt-4 mt-3 border-t border-[#111111] flex flex-wrap gap-3 items-center justify-between">
-                      <div className="flex flex-wrap gap-3 items-center">
-                        {selectedProject.liveDemo && (
-                          <a
-                            href={selectedProject.liveDemo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 bg-[#CC0000] text-[#F9F9F7] hover:bg-[#111111] px-4 py-2 font-mono text-xs font-bold tracking-wider transition-colors hard-shadow-sm cursor-pointer min-h-[40px]"
-                            data-hover="true"
-                            data-cursor="DEMO"
-                          >
-                            <span>LIVE DEMO</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                        )}
-                        {selectedProject.link && (
-                          <a
-                            href={selectedProject.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 bg-[#111111] text-[#F9F9F7] hover:bg-[#CC0000] px-4 py-2 font-mono text-xs font-bold tracking-wider transition-colors hard-shadow-sm cursor-pointer min-h-[40px]"
-                            data-hover="true"
-                            data-cursor="GITHUB"
-                          >
-                            <Code2 className="w-4 h-4" />
-                            <span>{t.common.viewRepo || (language === 'zh' ? '访问仓库 →' : 'VIEW REPOSITORY →')}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                        )}
-                      </div>
-                      <span className="font-mono text-[10px] text-[#737373]">
-                        {language === 'zh' ? '开源项目' : 'OPEN SOURCE REPOSITORY'}
-                      </span>
-                    </div>
-                  )}
                 </div>
               </div>
             </motion.div>

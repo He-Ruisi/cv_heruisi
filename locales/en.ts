@@ -318,7 +318,7 @@ export const en: TranslationData = {
           name: 'Neinote · Twiggo (枝络)',
           subtitle: 'Twiggo (枝络) · Neinote — Capture, Connect, Convey',
           category: 'Productivity',
-          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Twiggo', 'AI-Augmented'],
+          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Wails3', 'MyGo', 'Twiggo', 'AI-Augmented'],
           badge: 'GO + REACT',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
           summary: 'Twiggo (枝络) is a core module of Neinote aimed at Capture, Connect, and Convey — turning scattered details into a cohesive narrative.',
@@ -356,7 +356,6 @@ export const en: TranslationData = {
             'Silky-smooth, simple, and direct interaction design',
             'Restrained, focused UI aesthetic for everyday clarity'
           ],
-          link: 'https://github.com/ruisihe/tahx',
           liveDemo: 'https://amass-demo.tcommon.top/',
           status: 'Active Dev'
         }
