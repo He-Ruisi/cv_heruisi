@@ -41,14 +41,33 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, index, lang
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#CC0000] border border-[#CC0000] px-1.5 py-0.5 font-bold">
-            {project.status}
-          </span>
-          <div className="w-6 h-6 border border-[#111111] flex items-center justify-center text-[#111111] group-hover:bg-[#111111] group-hover:text-[#F9F9F7] transition-colors">
-            <ArrowUpRight className="w-3.5 h-3.5" />
+        {(project.liveDemo || project.link) ? (
+          <a
+            href={project.liveDemo || project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="flex items-center gap-1.5 group/btn"
+            data-hover="true"
+            data-cursor={project.liveDemo ? 'DEMO' : 'SITE'}
+          >
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#CC0000] border border-[#CC0000] px-1.5 py-0.5 font-bold group-hover/btn:bg-[#CC0000] group-hover/btn:text-[#F9F9F7] transition-colors">
+              {project.status}
+            </span>
+            <div className="w-6 h-6 border border-[#111111] flex items-center justify-center text-[#111111] group-hover/btn:bg-[#111111] group-hover/btn:text-[#F9F9F7] transition-colors">
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </div>
+          </a>
+        ) : (
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#CC0000] border border-[#CC0000] px-1.5 py-0.5 font-bold">
+              {project.status}
+            </span>
+            <div className="w-6 h-6 border border-[#111111] flex items-center justify-center text-[#111111] group-hover:bg-[#111111] group-hover:text-[#F9F9F7] transition-colors">
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Centerpiece Halftone / Grayscale Newspaper Image */}
@@ -77,9 +96,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, index, lang
           <h3 className="font-serif text-2xl lg:text-3xl font-black text-[#111111] leading-tight group-hover:text-[#CC0000] transition-colors">
             {project.name}
           </h3>
-          <p className="font-serif italic text-xs text-[#525252] mt-1 border-l-2 border-[#111111] pl-2.5">
-            {project.subtitle}
-          </p>
           <p className="font-body text-sm text-[#404040] leading-relaxed mt-3 line-clamp-3">
             {project.summary}
           </p>
@@ -100,11 +116,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, index, lang
 
           <div className="flex justify-end items-center text-[10px] font-mono">
             <span className="text-[#CC0000] font-bold group-hover:underline">
-              {project.liveDemo
-                ? 'Live Demo →'
-                : project.link
-                ? (language === 'zh' ? '访问官网 →' : 'Visit Site →')
-                : (language === 'zh' ? '查看详情 →' : 'View Details →')}
+              {language === 'zh' ? '查阅简报 →' : 'Read Dossier →'}
             </span>
           </div>
         </div>

@@ -144,7 +144,7 @@ export const zh: TranslationData = {
         techLabel: '• 常用技术:',
         langLabel: '• 语言能力:',
         langVal: '中文 (母语), 英语 (六级/托福80), 德语 (A2)',
-        hobbiesTitle: '兴趣爱好',
+        hobbiesTitle: '项目集',
         hobbies: {
           hiking: '徒步远足',
           writing: '文学写作',

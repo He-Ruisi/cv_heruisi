@@ -550,7 +550,7 @@ const App: React.FC = () => {
             className="flex-1 max-w-screen-xl mx-auto px-4 md:px-6 py-10 w-full"
           >
             {/* Breadcrumb Header */}
-            <div className="border-b border-[#111111] pb-3 mb-8 flex flex-wrap justify-between items-center text-xs font-mono gap-2">
+            <div className="border-b border-[#111111] pb-3 mb-8 flex flex-wrap justify-between items-center text-xs font-mono gap-2 print:hidden">
               <div className="flex items-center gap-2 font-bold text-[#CC0000] uppercase tracking-widest">
                 <span>{t.resume.breadcrumb}</span>
               </div>
@@ -610,8 +610,8 @@ const App: React.FC = () => {
                       </div>
                       <div className="flex items-center gap-2">
                         <Globe className="w-3.5 h-3.5 text-[#555555]" />
-                        <a href="https://cv-ruisi.tcommon.top/#/" target="_blank" rel="noopener noreferrer" className="hover:underline">
-                          https://cv-ruisi.tcommon.top/#/
+                        <a href="https://cv-ruisi.tcommon.top/" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                          https://cv-ruisi.tcommon.top/
                         </a>
                       </div>
                     </div>
@@ -710,24 +710,28 @@ const App: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Hobbies Section */}
+                      {/* Projects Section */}
                       <div>
                         <h4 className="font-mono text-xs font-black uppercase tracking-wider border-b border-[#111111] pb-1 mb-2 text-[#111111]">
                           {t.resume.latex.hobbiesTitle}
                         </h4>
-                        <div className="flex justify-between items-center text-[10px] font-mono text-[#555555] pt-1">
-                          <div className="text-center">
-                            <span className="text-base block">🥾</span>
-                            <span>{t.resume.latex.hobbies.hiking}</span>
-                          </div>
-                          <div className="text-center">
-                            <span className="text-base block">✍️</span>
-                            <span>{t.resume.latex.hobbies.writing}</span>
-                          </div>
-                          <div className="text-center">
-                            <span className="text-base block">📐</span>
-                            <span>{t.resume.latex.hobbies.handcraft}</span>
-                          </div>
+                        <div className="grid grid-cols-2 gap-3 pt-1">
+                          {t.project.projects.map((proj) => (
+                            <button
+                              key={proj.id}
+                              onClick={() => navigateTo('project')}
+                              className="flex items-center gap-2 text-left group cursor-pointer bg-transparent border-none p-0"
+                            >
+                              <img
+                                src={proj.id === 'neinote' ? '/twiggo-logo.jpg' : '/amass-logo.jpg'}
+                                alt={proj.name}
+                                className="w-7 h-7 object-cover border border-[#111111] shrink-0"
+                              />
+                              <span className="font-mono text-[11px] font-bold text-[#111111] group-hover:text-[#CC0000] group-hover:underline leading-tight">
+                                {proj.name}
+                              </span>
+                            </button>
+                          ))}
                         </div>
                       </div>
                     </div>
@@ -735,7 +739,7 @@ const App: React.FC = () => {
                 </div>
 
                 {/* Exhibit Bottom Metadata Bar */}
-                <div className="mt-4 pt-3 border-t border-[#111111] flex justify-between items-center text-[11px] font-mono text-[#737373]">
+                <div className="mt-4 pt-3 border-t border-[#111111] flex justify-between items-center text-[11px] font-mono text-[#737373] print:hidden">
                   <span className="font-bold text-[#111111]">FIG. 2.1</span>
                   <span>{t.resume.figCaption}</span>
                 </div>
@@ -831,13 +835,31 @@ const App: React.FC = () => {
             className="flex-1 max-w-screen-xl mx-auto px-4 md:px-6 py-10 w-full"
           >
             {/* Page Header */}
-            <div className="border-b-4 border-[#111111] pb-6 mb-10">
+            <div className="border-b-4 border-[#111111] pb-6 mb-6">
               <h1 className="font-serif text-4xl sm:text-6xl font-black text-[#111111]">
                 {t.project.pageTitle}
               </h1>
               <p className="font-serif italic text-sm md:text-base text-[#525252] mt-2 max-w-2xl">
                 {t.project.pageSub}
               </p>
+            </div>
+
+            {/* Workflow Pillars Bar */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+              {(language === 'zh'
+                ? ['设计交互', '架构先行', '人机协同']
+                : language === 'de'
+                ? ['Interaktionsdesign', 'Architektur zuerst', 'Mensch-KI-Synergie']
+                : ['Interaction Design', 'Architecture First', 'Human-AI Synergy']
+              ).map((label, idx) => (
+                <div
+                  key={idx}
+                  className="bg-[#111111] text-[#F9F9F7] px-5 py-3.5 border border-[#111111] flex items-center justify-between font-mono text-xs font-bold tracking-widest uppercase"
+                >
+                  <span className="text-[#CC0000]">0{idx + 1}.</span>
+                  <span>{label}</span>
+                </div>
+              ))}
             </div>
 
             {/* Adaptive Newspaper Project Grid */}
@@ -851,31 +873,6 @@ const App: React.FC = () => {
                   onClick={() => setSelectedProjectId(proj.id)}
                 />
               ))}
-            </div>
-
-            {/* AI-Augmented Workflow Deep-dive Bar */}
-            <div className="mt-14 p-8 bg-[#111111] text-[#F9F9F7] border-2 border-[#111111] hard-shadow">
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#333333] pb-4 mb-6">
-                <div>
-                  <span className="font-mono text-xs font-bold text-[#CC0000] uppercase tracking-widest block mb-1">
-                    {t.project.workflowBadge}
-                  </span>
-                  <h3 className="font-serif text-2xl font-black">
-                    {t.project.workflowHeadline}
-                  </h3>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
-                {t.project.steps.map((st, sIdx) => (
-                  <div key={sIdx} className="border border-[#333333] p-4 bg-[#1a1a1a]">
-                    <span className="text-[#CC0000] font-bold block mb-1">{st.num}. {st.title}</span>
-                    <p className="text-[#A3A3A3] font-body text-xs leading-relaxed">
-                      {st.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
           </motion.main>
         )}

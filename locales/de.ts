@@ -145,7 +145,7 @@ export const de: TranslationData = {
         techLabel: '• Tech Stack:',
         langLabel: '• Sprachen:',
         langVal: 'Chinesisch (Muttersprache), Englisch (CET-6, TOEFL 80), Deutsch (A2+ im Selbststudium)',
-        hobbiesTitle: 'INTERESSEN & HOBBYS',
+        hobbiesTitle: 'PROJEKTE',
         hobbies: {
           hiking: 'Wandern',
           writing: 'Schreiben',
