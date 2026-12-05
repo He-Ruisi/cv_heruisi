@@ -352,7 +352,7 @@ export const en: TranslationData = {
           name: 'Amass (禾只)',
           subtitle: 'Cross-platform Flutter life-enhancing app for asset & item organization',
           category: 'Utility',
-          stack: ['Flutter', 'Dart', 'Cross-Platform', 'Asset Storage', 'Minimalist UI'],
+          stack: ['Flutter', 'Dart'],
           badge: 'Manage your life, not just assets',
           image: '/amass-logo.jpg',
           summary: 'A cross-platform Flutter app centered on asset organization, built for silky-smooth, simple, and direct interaction.',

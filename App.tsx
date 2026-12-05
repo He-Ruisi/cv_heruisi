@@ -154,7 +154,7 @@ const App: React.FC = () => {
           TIER 1: TOP INFORMATION BAR (Brand, Edition, Lang Switcher, Action)
           TIER 2: CENTERED SUB-NAVIGATION BAR (Resume, Timeline, Project, Blog, About)
          ======================================================== */}
-      <header className="border-b-2 border-[#111111] bg-[#F9F9F7] sticky top-0 z-50">
+      <header className="border-b-2 border-[#111111] bg-[#F9F9F7] sticky top-0 z-50 print:hidden">
         {/* ROW 1: TOP INFORMATION BAR (顶部信息栏) */}
         <div className="border-b border-[#111111]">
           <div className="max-w-screen-xl mx-auto px-4 md:px-6 py-2.5 flex items-center justify-between">
@@ -351,7 +351,7 @@ const App: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="flex-1 max-w-screen-xl mx-auto px-4 md:px-6 py-10 w-full"
+            className="flex-1 max-w-screen-xl mx-auto px-4 md:px-6 py-10 w-full print:p-0 print:max-w-none"
           >
             {/* Breadcrumb Header */}
             <div className="border-b border-[#111111] pb-3 mb-8 flex flex-wrap justify-between items-center text-xs font-mono gap-2 print:hidden">
@@ -372,11 +372,11 @@ const App: React.FC = () => {
             </div>
 
             {/* MAIN RESUME SECTION: 1:1 REPLICATION OF REFERENCE IMAGE 1 */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 border-b-2 border-[#111111] pb-10 mb-10 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 border-b-2 border-[#111111] pb-10 mb-10 items-start print:block print:border-b-0 print:pb-0 print:mb-0">
               {/* LEFT COLUMN: ARCHIVAL EXHIBITION CASE WITH HIGH-FIDELITY LATEX RESUME */}
-              <div className="lg:col-span-6 border-2 border-[#111111] bg-[#F4F4F0] p-4 sm:p-6 relative hard-shadow-sm flex flex-col justify-between">
+              <div className="lg:col-span-6 border-2 border-[#111111] bg-[#F4F4F0] p-4 sm:p-6 relative hard-shadow-sm flex flex-col justify-between print:border-0 print:bg-transparent print:p-0 print:shadow-none">
                 {/* Top Action Toolbar */}
-                <div className="flex justify-between items-center pb-3 mb-4 border-b border-[#111111] text-[11px] font-mono">
+                <div className="flex justify-between items-center pb-3 mb-4 border-b border-[#111111] text-[11px] font-mono print:hidden">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 bg-[#CC0000] inline-block" />
                     <span className="font-bold text-[#111111] uppercase">{t.resume.archivalExhibit}</span>
@@ -393,9 +393,9 @@ const App: React.FC = () => {
                 </div>
 
                 {/* THE HIGH-FIDELITY LATEX PAPER RESUME CARD */}
-                <div className="bg-white border border-[#111111] p-6 sm:p-8 font-serif shadow-sm text-[#111111] select-text">
+                <div className="bg-white border border-[#111111] p-6 sm:p-8 font-serif shadow-sm text-[#111111] select-text print:p-5 print:shadow-none">
                   {/* LaTeX Header */}
-                  <div className="border-b-2 border-[#111111] pb-4 mb-5">
+                  <div className="border-b-2 border-[#111111] pb-4 mb-5 print:pb-2.5 print:mb-3">
                     <h2 className="text-3xl sm:text-4xl font-normal tracking-wide text-[#111111]">
                       {t.resume.latex.name}
                     </h2>
@@ -980,7 +980,7 @@ const App: React.FC = () => {
       {/* ========================================================
           GLOBAL NEWSPRINT FOOTER
          ======================================================== */}
-      <footer className="border-t-2 border-[#111111] bg-[#F9F9F7] py-8 mt-16">
+      <footer className="border-t-2 border-[#111111] bg-[#F9F9F7] py-8 mt-16 print:hidden">
         <div className="max-w-screen-xl mx-auto px-4 md:px-6 flex flex-wrap justify-between items-center gap-4 text-xs font-mono text-[#737373]">
           <div>
             <span className="font-bold text-[#111111]">{t.common.footer.edition}</span>

@@ -352,7 +352,7 @@ export const de: TranslationData = {
           name: 'Amass (禾只)',
           subtitle: 'Plattformübergreifende Flutter-App zur Vermögens- und Gegenstandsordnung',
           category: 'Utility',
-          stack: ['Flutter', 'Dart', 'Cross-Platform', 'Ordnung', 'Minimalist UI'],
+          stack: ['Flutter', 'Dart'],
           badge: 'Verwalte dein Leben, nicht nur Vermögen',
           image: '/amass-logo.jpg',
           summary: 'Eine plattformübergreifende Flutter-App für Vermögens- und Gegenstandsordnung mit seidenweicher, einfacher und direkter Interaktion.',

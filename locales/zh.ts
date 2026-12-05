@@ -351,7 +351,7 @@ export const zh: TranslationData = {
           name: 'Amass（禾只）',
           subtitle: '基于 Flutter 开发的跨平台资产收纳整理与生活增强软件',
           category: '生活实用',
-          stack: ['Flutter', 'Dart', '跨平台', '资产收纳', '极简交互'],
+          stack: ['Flutter', 'Dart'],
           badge: '管理你的生活，不只是资产',
           image: '/amass-logo.jpg',
           summary: '以资产收纳整理为核心的跨平台生活增强软件，追求丝滑、简单、直接的交互体验。',
