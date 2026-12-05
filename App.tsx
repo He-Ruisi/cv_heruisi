@@ -354,7 +354,7 @@ const App: React.FC = () => {
             className="flex-1 max-w-screen-xl mx-auto px-4 md:px-6 py-10 w-full"
           >
             {/* Breadcrumb Header */}
-            <div className="border-b border-[#111111] pb-3 mb-8 flex flex-wrap justify-between items-center text-xs font-mono gap-2">
+            <div className="border-b border-[#111111] pb-3 mb-8 flex flex-wrap justify-between items-center text-xs font-mono gap-2 print:hidden">
               <div className="flex items-center gap-2 font-bold text-[#CC0000] uppercase tracking-widest">
                 <span>{t.resume.breadcrumb}</span>
               </div>
@@ -370,83 +370,6 @@ const App: React.FC = () => {
                 </button>
               </div>
             </div>
-
-            {/* FEATURED PROJECTS TABLE: 突出项目集表格 */}
-            <section className="mb-10 border-2 border-[#111111] bg-white hard-shadow-sm">
-              <div className="px-4 sm:px-6 py-3.5 bg-[#F4F4F0] border-b-2 border-[#111111] flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 bg-[#CC0000] inline-block" />
-                  <h2 className="font-mono text-xs sm:text-sm font-black uppercase tracking-widest text-[#111111]">
-                    {t.resume.projectsTableTitle}
-                  </h2>
-                </div>
-                <button
-                  onClick={() => navigateTo('project')}
-                  className="font-mono text-xs font-bold uppercase tracking-wider text-[#CC0000] hover:text-[#111111] flex items-center gap-1 bg-transparent border-none p-0 cursor-pointer transition-colors"
-                >
-                  <span>{t.resume.projectsTableViewAll}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left">
-                  <thead>
-                    <tr className="border-b border-[#111111] bg-[#F9F9F7] font-mono text-[11px] font-bold uppercase tracking-wider text-[#525252]">
-                      <th className="py-3 px-4 sm:px-6 whitespace-nowrap">{t.resume.projectsTableCols.name}</th>
-                      <th className="py-3 px-4 whitespace-nowrap">{t.resume.projectsTableCols.stack}</th>
-                      <th className="py-3 px-4">{t.resume.projectsTableCols.summary}</th>
-                      <th className="py-3 px-4 sm:px-6 whitespace-nowrap text-right">{t.resume.projectsTableCols.link}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#111111]/15 text-xs sm:text-sm">
-                    {t.project.projects.map((proj) => {
-                      const projectUrl = proj.liveDemo || proj.link || '';
-                      return (
-                      <tr key={proj.id} className="hover:bg-[#F9F9F7]/80 transition-colors align-top">
-                        <td className="py-4 px-4 sm:px-6 whitespace-nowrap">
-                          <div className="font-serif font-bold text-base text-[#111111]">{proj.name}</div>
-                          <span className="inline-block mt-1 font-mono text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-[#F4F4F0] border border-[#111111]/20 text-[#525252]">
-                            {proj.badge}
-                          </span>
-                        </td>
-                        <td className="py-4 px-4">
-                          <div className="flex flex-wrap gap-1.5 max-w-[220px]">
-                            {proj.stack.map((tech, idx) => (
-                              <span
-                                key={idx}
-                                className="font-mono text-[10px] px-1.5 py-0.5 border border-[#111111]/25 bg-[#F9F9F7] text-[#111111] whitespace-nowrap"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        </td>
-                        <td className="py-4 px-4 font-body text-xs sm:text-sm text-[#404040] leading-relaxed min-w-[240px]">
-                          {proj.summary}
-                        </td>
-                        <td className="py-4 px-4 sm:px-6 whitespace-nowrap text-right">
-                          {projectUrl ? (
-                            <a
-                              href={projectUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#CC0000] hover:text-[#111111] hover:underline"
-                            >
-                              <span>{projectUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
-                              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                            </a>
-                          ) : (
-                            <span className="font-mono text-xs text-[#737373]">—</span>
-                          )}
-                        </td>
-                      </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </section>
 
             {/* MAIN RESUME SECTION: 1:1 REPLICATION OF REFERENCE IMAGE 1 */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 border-b-2 border-[#111111] pb-10 mb-10 items-start">
@@ -476,18 +399,26 @@ const App: React.FC = () => {
                     <h2 className="text-3xl sm:text-4xl font-normal tracking-wide text-[#111111]">
                       {t.resume.latex.name}
                     </h2>
-                    <div className="mt-2 space-y-1 font-mono text-xs text-[#333333]">
-                      <div className="flex items-center gap-2">
-                        <Mail className="w-3.5 h-3.5 text-[#555555]" />
-                        <a href="mailto:r.s.he477@gmail.com" className="hover:underline">r.s.he477@gmail.com</a>
+                    <div className="mt-2 space-y-1.5 font-mono text-xs text-[#333333]">
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                        <div className="flex items-center gap-1.5">
+                          <Mail className="w-3.5 h-3.5 text-[#555555]" />
+                          <a href="mailto:r.s.he477@gmail.com" className="hover:underline">r.s.he477@gmail.com</a>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[10px] font-bold">☎</span>
+                          <span>{t.resume.latex.phone}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-[#555555]" />
+                          <span>{t.resume.latex.country}</span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold">☎</span>
-                        <span>{t.resume.latex.phone}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-[#555555]" />
-                        <span>{t.resume.latex.country}</span>
+                      <div className="flex items-center gap-1.5">
+                        <Globe className="w-3.5 h-3.5 text-[#555555]" />
+                        <a href="https://cv-ruisi.tcommon.top/" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                          https://cv-ruisi.tcommon.top/
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -548,7 +479,7 @@ const App: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Column 2: EDUCATION & SKILLS & HOBBIES */}
+                    {/* Column 2: EDUCATION (with Languages) */}
                     <div className="md:col-span-5 space-y-4 border-t md:border-t-0 md:border-l border-[#E5E5E0] md:pl-4 pt-4 md:pt-0">
                       {/* Education Section */}
                       <div>
@@ -572,52 +503,96 @@ const App: React.FC = () => {
                           </div>
                         </div>
                       </div>
-
-                      {/* Skills Section */}
-                      <div>
-                        <h4 className="font-mono text-xs font-black uppercase tracking-wider border-b border-[#111111] pb-1 mb-2 text-[#111111]">
-                          {t.resume.latex.skillsTitle}
-                        </h4>
-                        <div className="space-y-1.5 text-[11px] text-[#444444]">
-                          <div>
-                            <span className="font-bold text-[#111111]">{t.resume.latex.techLabel}</span> Python, Go, React, Flutter, TypeScript, MATLAB
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Hobbies Section */}
-                      <div>
-                        <h4 className="font-mono text-xs font-black uppercase tracking-wider border-b border-[#111111] pb-1 mb-2 text-[#111111]">
-                          {t.resume.latex.hobbiesTitle}
-                        </h4>
-                        <div className="flex justify-between items-center text-[10px] font-mono text-[#555555] pt-1">
-                          <div className="text-center">
-                            <span className="text-base block">🥾</span>
-                            <span>{t.resume.latex.hobbies.hiking}</span>
-                          </div>
-                          <div className="text-center">
-                            <span className="text-base block">✍️</span>
-                            <span>{t.resume.latex.hobbies.writing}</span>
-                          </div>
-                          <div className="text-center">
-                            <span className="text-base block">📐</span>
-                            <span>{t.resume.latex.hobbies.handcraft}</span>
-                          </div>
-                        </div>
-                      </div>
                     </div>
+                  </div>
+
+                  {/* Unified Skills & Projects Section inside LaTeX Resume */}
+                  <div className="mt-5 pt-4 border-t border-[#111111]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111] pb-1 mb-2.5">
+                      <h4 className="font-mono text-xs font-black uppercase tracking-wider text-[#111111]">
+                        {t.resume.latex.skillsTitle} & {t.resume.latex.hobbiesTitle}
+                      </h4>
+                      <button
+                        onClick={() => navigateTo('project')}
+                        className="font-mono text-[10px] font-bold uppercase text-[#CC0000] hover:text-[#111111] flex items-center gap-1 bg-transparent border-none p-0 cursor-pointer print:hidden"
+                      >
+                        <span>{t.resume.projectsTableViewAll}</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </button>
+                    </div>
+
+                    <div className="text-[11px] text-[#444444] mb-3">
+                      <span className="font-bold text-[#111111]">{t.resume.latex.techLabel}</span> Flutter, Go, Java, MATLAB, Python, React, Scheme, TypeScript
+                    </div>
+
+                    <div className="overflow-x-auto border border-[#111111]/25">
+                      <table className="w-full border-collapse text-left text-[11px]">
+                        <thead>
+                          <tr className="border-b border-[#111111]/30 bg-[#F9F9F7] font-mono text-[10px] font-bold uppercase tracking-wider text-[#525252]">
+                            <th className="py-1.5 px-2.5 whitespace-nowrap">{t.resume.projectsTableCols.name}</th>
+                            <th className="py-1.5 px-2.5 whitespace-nowrap">{t.resume.projectsTableCols.stack}</th>
+                            <th className="py-1.5 px-2.5">{t.resume.projectsTableCols.summary}</th>
+                            <th className="py-1.5 px-2.5 whitespace-nowrap text-right">{t.resume.projectsTableCols.link}</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#111111]/15">
+                          {t.project.projects.map((proj) => {
+                            const projectUrl = proj.liveDemo || proj.link || '';
+                            return (
+                              <tr key={proj.id} className="align-top">
+                                <td className="py-2 px-2.5 whitespace-nowrap">
+                                  <div className="flex items-center gap-1.5">
+                                    <img
+                                      src={proj.id === 'neinote' ? '/twiggo-logo.jpg' : '/amass-logo.jpg'}
+                                      alt={proj.name}
+                                      className="w-4 h-4 object-cover border border-[#111111]/40 shrink-0"
+                                    />
+                                    <span className="font-bold text-[#111111]">{proj.name}</span>
+                                  </div>
+                                </td>
+                                <td className="py-2 px-2.5 font-mono text-[10px] text-[#444444]">
+                                  {proj.stack.slice(0, 4).join(', ')}
+                                </td>
+                                <td className="py-2 px-2.5 text-[#404040] leading-snug">
+                                  {proj.summary}
+                                </td>
+                                <td className="py-2 px-2.5 whitespace-nowrap text-right font-mono text-[10px]">
+                                  {projectUrl ? (
+                                    <a
+                                      href={projectUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-[#CC0000] hover:underline font-bold"
+                                    >
+                                      {projectUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                                    </a>
+                                  ) : (
+                                    '—'
+                                  )}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  {/* Print-only Footer Note */}
+                  <div className="hidden print:block mt-4 pt-2 border-t border-[#E5E5E0] text-center font-mono text-[10px] text-[#737373]">
+                    本简历由网站 <a href="https://cv-ruisi.tcommon.top/" className="underline text-[#111111]">https://cv-ruisi.tcommon.top</a> 提供，更多详情请查看网址。
                   </div>
                 </div>
 
                 {/* Exhibit Bottom Metadata Bar */}
-                <div className="mt-4 pt-3 border-t border-[#111111] flex justify-between items-center text-[11px] font-mono text-[#737373]">
+                <div className="mt-4 pt-3 border-t border-[#111111] flex justify-between items-center text-[11px] font-mono text-[#737373] print:hidden">
                   <span className="font-bold text-[#111111]">FIG. 2.1</span>
                   <span>{t.resume.figCaption}</span>
                 </div>
               </div>
 
               {/* RIGHT COLUMN: 4 VALUE PILLARS */}
-              <div className="lg:col-span-6 space-y-6 lg:pl-4">
+              <div className="lg:col-span-6 space-y-6 lg:pl-4 print:hidden">
                 {/* Top Label */}
                 <div className="border-b border-[#111111] pb-1 w-fit">
                   <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#111111]">
@@ -688,34 +663,6 @@ const App: React.FC = () => {
                     </p>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Bottom Archival Callout & Direct Link to Timeline */}
-            <div className="border-2 border-[#111111] bg-[#F4F4F0] p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 hard-shadow-sm">
-              <div className="space-y-1.5 max-w-2xl">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 bg-[#CC0000] inline-block" />
-                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#CC0000]">
-                    {t.resume.calloutBadge}
-                  </span>
-                </div>
-                <h3 className="font-serif text-xl sm:text-2xl font-black text-[#111111]">
-                  {t.resume.calloutTitle}
-                </h3>
-                <p className="font-body text-xs sm:text-sm text-[#525252] leading-relaxed">
-                  {t.resume.calloutDesc}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <button
-                  onClick={() => window.print()}
-                  className="border border-[#111111] bg-white text-[#111111] px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest hover:bg-[#111111] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
-                >
-                  <Printer className="w-3.5 h-3.5" />
-                  <span>{t.resume.printBtn}</span>
-                </button>
               </div>
             </div>
           </motion.main>
