@@ -121,7 +121,7 @@ export const en: TranslationData = {
       },
       latex: {
         name: 'Ruisi HE',
-        phone: '+86 15815548345',
+        phone: '+86 17785727597',
         country: 'P. R. China',
         expTitle: 'EXPERIENCE',
         davinciTitle: '• Da Vinci Challenge Camp - 2019 Winter',
@@ -153,7 +153,7 @@ export const en: TranslationData = {
         techLabel: '• Tech Stack:',
         langLabel: '• Languages:',
         langVal: 'Chinese (Native), English (CET-6, TOEFL 80), German (A2+ Self-learning)',
-        hobbiesTitle: 'HOBBIES & INTERESTS',
+        hobbiesTitle: 'PROJECTS',
         hobbies: {
           hiking: 'Hiking',
           writing: 'Writing',
@@ -323,34 +323,40 @@ export const en: TranslationData = {
       projects: [
         {
           id: 'neinote',
-          name: 'Neinote · Twiggo',
-          subtitle: 'Twiggo · Neinote — Where every little detail converges into life itself',
+          name: 'Neinote · Twiggo (枝络)',
+          subtitle: 'Twiggo (枝络) · Neinote — Capture, Connect, Convey',
           category: 'Productivity',
-          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Twiggo', 'Claude Code'],
-          badge: 'GO + REACT',
+          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Wails3', 'MyGo', 'Twiggo', 'AI-Augmented'],
+          badge: 'Capture, Connect, Convey',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Twiggo is a core module in Neinote that lets every little detail converge into life itself — visit the link below to explore.',
-          description: 'As a key module within Neinote, Twiggo focuses on capturing and connecting the small details of everyday life. It turns scattered sparks and fleeting moments into a cohesive personal narrative. Click the link to visit the Twiggo · Neinote page for full details.',
-          aiWorkflow: 'Built with Claude Code and Antigravity. I directed the cognitive mental model, API contracts, and architecture; AI collaboratively implemented the Go storage daemon and fluid React UI.',
+          summary: 'Twiggo (枝络) is a core module of Neinote aimed at Capture, Connect, and Convey — turning scattered details into a cohesive narrative.',
+          description: 'The overarching goal of Neinote + Twiggo (枝络) is to achieve Capture, Connect, and Convey. Twiggo focuses on capturing and connecting everyday sparks and fragments, transforming them into structured, expressible personal knowledge.',
+          aiWorkflow: 'Human-AI collaboration spans IDE, CLI, and Web workflows, roughly 70% Google, 20% ChatGPT, and 10% Anthropic. I directed mental models, tech-stack shifts, and architecture; AI accelerated prototyping and full-stack delivery.',
           highlights: [
-            'Twiggo core module: Where every little detail converges into life itself',
-            'Millisecond low-latency global capture',
-            'Context-aware organization without digital clutter',
+            'Core Goal: Complete Capture · Connect · Convey knowledge loop',
+            'Twiggo (枝络): Millisecond low-latency capture & contextual linking',
+            'Evolved across multiple stacks (Vue → Flutter → Tauri → React/Go)',
             'Visit twiggo.tcommon.top for full interactive details'
           ],
+          archiveVersions: [
+            { period: '2025.11', stage: 'Early / newNein', tech: 'Vue 3 → React + Supabase', core: 'Card-writing MVP, multi-view & Markdown editor prototype' },
+            { period: '2025.11 - 12', stage: 'BnX / Twigote', tech: 'Flutter Desktop + Drift/SQLite', core: '3-pane desktop shell, tree outliner & 3D galaxy graph' },
+            { period: '2026.01', stage: 'Neinote X', tech: 'Tauri + React 19 + TipTap + Orama', core: 'MathLive formulas, PDF bi-directional notes, MinerU & local RAG' },
+            { period: '2026.04', stage: 'block-os / blockos_new', tech: 'React 19 + Tailwind v4 + Supabase/CF', core: 'Block-level AI workspace, InlineAI & plugin architecture' }
+          ],
           link: 'https://twiggo.tcommon.top/',
-          status: 'Active Dev'
+          status: 'Live Website'
         },
         {
           id: 'accum',
-          name: 'Accum (禾只)',
+          name: 'Amass (禾只)',
           subtitle: 'Cross-platform Flutter life-enhancing app for asset & item organization',
           category: 'Utility',
           stack: ['Flutter', 'Dart', 'Cross-Platform', 'Asset Storage', 'Minimalist UI'],
-          badge: 'FLUTTER',
-          image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1200&auto=format&fit=crop',
+          badge: 'Manage your life, not just assets',
+          image: '/amass-logo.jpg',
           summary: 'A cross-platform Flutter app centered on asset organization, built for silky-smooth, simple, and direct interaction.',
-          description: 'Accum (禾只) is a cross-platform life-enhancing application built with Flutter, focusing on personal asset and item organization. Stripping away complex hierarchies and forms, it delivers intuitive gestures and silky-smooth animations so every entry, categorization, and lookup feels effortless.',
+          description: 'Amass (禾只) is a cross-platform life-enhancing application built with Flutter, focusing on personal asset and item organization. Stripping away complex hierarchies and forms, it delivers intuitive gestures and silky-smooth animations so every entry, categorization, and lookup feels effortless.',
           aiWorkflow: 'Collaboratively refined Flutter state management and gesture animations with AI, ensuring consistent 60fps+ smoothness and clean architecture across platforms.',
           highlights: [
             'Cross-platform Flutter experience with native-level smoothness',
@@ -358,8 +364,8 @@ export const en: TranslationData = {
             'Silky-smooth, simple, and direct interaction design',
             'Restrained, focused UI aesthetic for everyday clarity'
           ],
-          link: 'https://github.com/ruisihe/tahx',
-          status: 'Active Dev'
+          liveDemo: 'https://amass-demo.tcommon.top/',
+          status: 'Demo'
         }
       ],
       workflowBadge: 'WORKFLOW STATEMENT',

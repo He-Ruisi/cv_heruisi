@@ -21,6 +21,7 @@ import {
   Menu, 
   Languages, 
   MapPin, 
+  Globe,
   GraduationCap, 
   Feather, 
   ArrowUpRight,
@@ -219,16 +220,16 @@ const App: React.FC = () => {
                 </button>
               </div>
 
-              {/* Subscribe Action Button */}
-              <button
-                onClick={handleCopyEmail}
-                className="bg-[#111111] text-[#F9F9F7] px-4 py-1.5 font-mono text-xs font-bold tracking-widest uppercase hover:bg-[#CC0000] transition-colors cursor-pointer hidden sm:block"
+              {/* Contact Action Button */}
+              <a
+                href="mailto:r.s.he477@gmail.com"
+                className="bg-[#111111] text-[#F9F9F7] px-4 py-1.5 font-mono text-xs font-bold tracking-widest uppercase hover:bg-[#CC0000] transition-colors cursor-pointer hidden sm:inline-block"
                 data-hover="true"
-                data-cursor="SUBSCRIBE"
-                aria-label="Subscribe & Contact"
+                data-cursor="CONTACT"
+                aria-label="Contact via Email"
               >
-                {copiedEmail ? t.common.copied : t.common.subscribe}
-              </button>
+                {t.common.subscribe}
+              </a>
 
               {/* Mobile Hamburger Menu Toggle */}
               <button
@@ -935,60 +936,21 @@ const App: React.FC = () => {
                         </div>
                       </div>
                     </div>
-
-                    {/* Advertisement Slot */}
-                    <div className="p-6 md:p-8 border border-[#111111] bg-[#FFFFFF]">
-                      <span className="font-mono text-[10px] text-[#737373] uppercase tracking-widest block text-center mb-2">
-                        {t.home.advertKicker}
-                      </span>
-                      <div 
-                        onClick={() => {
-                          const chatBtn = document.querySelector('[data-cursor="TELEGRAPH"]') as HTMLElement;
-                          if (chatBtn) chatBtn.click();
-                        }}
-                        className="w-full bg-[#111111] border-2 border-[#111111] h-36 flex flex-col items-center justify-center cursor-pointer hover:bg-black transition-all group"
-                        data-hover="true"
-                        data-cursor="TELEGRAPH"
-                      >
-                        <div className="text-white group-hover:scale-110 transition-transform">
-                          <svg 
-                            viewBox="0 0 24 24" 
-                            fill="none" 
-                            stroke="currentColor" 
-                            strokeWidth="1.75" 
-                            className="w-10 h-10 text-white"
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
-                          </svg>
-                        </div>
-                        <span className="font-mono text-[10px] text-[#A3A3A3] mt-2 tracking-widest uppercase group-hover:text-white text-center px-4">
-                          {t.home.advertTitle}
-                        </span>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
             </section>
 
-            {/* Breaking News Ticker */}
-            <div className="bg-[#111111] text-[#F9F9F7] py-2.5 overflow-hidden border-b border-[#111111]">
-              <motion.div
-                className="flex w-fit will-change-transform"
-                animate={{ x: '-50%' }}
-                transition={{ duration: 35, repeat: Infinity, ease: 'linear' }}
-              >
-                {[0, 1].map((key) => (
-                  <div key={key} className="flex whitespace-nowrap shrink-0">
-                    {t.ticker.map((text, i) => (
-                      <span key={i} className="text-xs font-mono font-bold tracking-widest px-6 flex items-center gap-3">
-                        <span className="w-2 h-2 bg-[#CC0000] inline-block" />
-                        {text}
-                      </span>
-                    ))}
-                  </div>
+            {/* Breaking News Bar */}
+            <div className="bg-[#111111] text-[#F9F9F7] py-2.5 px-4 border-b border-[#111111]">
+              <div className="max-w-screen-xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+                {t.ticker.slice(0, 4).map((text, i) => (
+                  <span key={i} className="text-xs font-mono font-bold tracking-widest flex items-center gap-2.5">
+                    <span className="w-1.5 h-1.5 bg-[#CC0000] inline-block shrink-0" />
+                    {text}
+                  </span>
                 ))}
-              </motion.div>
+              </div>
             </div>
 
             {/* Frontpage Section Previews (四版要闻推荐网格) */}
@@ -1164,6 +1126,37 @@ const App: React.FC = () => {
                       <span className="font-bold text-[#CC0000]">{selectedProject.status}</span>
                     </div>
                   </div>
+                  {(selectedProject.link || selectedProject.liveDemo) && (
+                    <div className="mt-4 pt-3 border-t border-[#111111] flex flex-wrap gap-2.5 items-center">
+                      {selectedProject.liveDemo && (
+                        <a
+                          href={selectedProject.liveDemo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-[#CC0000] text-[#F9F9F7] hover:bg-[#111111] px-4 py-2 font-mono text-xs font-bold tracking-wider transition-colors hard-shadow-sm cursor-pointer min-h-[38px]"
+                          data-hover="true"
+                          data-cursor="DEMO"
+                        >
+                          <span>LIVE DEMO</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      {selectedProject.link && (
+                        <a
+                          href={selectedProject.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-[#111111] text-[#F9F9F7] hover:bg-[#CC0000] px-4 py-2 font-mono text-xs font-bold tracking-wider transition-colors hard-shadow-sm cursor-pointer min-h-[38px]"
+                          data-hover="true"
+                          data-cursor="GITHUB"
+                        >
+                          <Code2 className="w-4 h-4" />
+                          <span>{t.common.viewRepo || (language === 'zh' ? '访问仓库 →' : 'VIEW REPOSITORY →')}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="md:col-span-7 space-y-4">
@@ -1201,6 +1194,36 @@ const App: React.FC = () => {
                     </div>
                   </div>
 
+                  {selectedProject.archiveVersions && selectedProject.archiveVersions.length > 0 && (
+                    <div>
+                      <h5 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111] mb-2">
+                        {language === 'zh' ? '版本演进与技术选型' : language === 'de' ? 'VERSIONSHISTORIE & TECH-STACK' : 'ARCHIVE EVOLUTION & TECH STACK'}
+                      </h5>
+                      <div className="overflow-x-auto border border-[#111111]">
+                        <table className="w-full text-left border-collapse font-mono text-[11px]">
+                          <thead>
+                            <tr className="bg-[#111111] text-[#F9F9F7]">
+                              <th className="p-2 border-r border-[#333333] whitespace-nowrap">{language === 'zh' ? '时间' : language === 'de' ? 'Zeit' : 'Period'}</th>
+                              <th className="p-2 border-r border-[#333333] whitespace-nowrap">{language === 'zh' ? '阶段' : language === 'de' ? 'Phase' : 'Stage'}</th>
+                              <th className="p-2 border-r border-[#333333]">{language === 'zh' ? '技术选型' : language === 'de' ? 'Tech-Stack' : 'Tech Stack'}</th>
+                              <th className="p-2">{language === 'zh' ? '核心点' : language === 'de' ? 'Kernpunkte' : 'Highlights'}</th>
+                            </tr>
+                          </thead>
+                          <tbody className="font-body text-xs text-[#262626] bg-white">
+                            {selectedProject.archiveVersions.map((ver, vIdx) => (
+                              <tr key={vIdx} className="border-t border-[#E5E5E0] hover:bg-[#F9F9F7]">
+                                <td className="p-2 border-r border-[#E5E5E0] font-mono text-[11px] whitespace-nowrap text-[#525252]">{ver.period}</td>
+                                <td className="p-2 border-r border-[#E5E5E0] font-bold whitespace-nowrap">{ver.stage}</td>
+                                <td className="p-2 border-r border-[#E5E5E0] text-[#CC0000] font-mono text-[11px]">{ver.tech}</td>
+                                <td className="p-2">{ver.core}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="pt-2 flex flex-wrap gap-1.5">
                     {selectedProject.stack.map((s, sIdx) => (
                       <span
@@ -1211,26 +1234,6 @@ const App: React.FC = () => {
                       </span>
                     ))}
                   </div>
-
-                  {selectedProject.link && (
-                    <div className="pt-4 mt-3 border-t border-[#111111] flex flex-wrap gap-3 items-center justify-between">
-                      <a
-                        href={selectedProject.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-[#111111] text-[#F9F9F7] hover:bg-[#CC0000] px-4 py-2 font-mono text-xs font-bold tracking-wider transition-colors hard-shadow-sm cursor-pointer min-h-[40px]"
-                        data-hover="true"
-                        data-cursor="GITHUB"
-                      >
-                        <Code2 className="w-4 h-4" />
-                        <span>{t.common.viewRepo || (language === 'zh' ? '访问仓库 →' : 'VIEW REPOSITORY →')}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                      <span className="font-mono text-[10px] text-[#737373]">
-                        {language === 'zh' ? '开源项目' : 'OPEN SOURCE REPOSITORY'}
-                      </span>
-                    </div>
-                  )}
                 </div>
               </div>
             </motion.div>

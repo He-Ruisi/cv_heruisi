@@ -121,7 +121,7 @@ export const de: TranslationData = {
       },
       latex: {
         name: 'Ruisi HE',
-        phone: '+86 15815548345',
+        phone: '+86 17785727597',
         country: 'VR China (P. R. China)',
         expTitle: 'ERFAHRUNG & PRAXIS',
         davinciTitle: '• Da Vinci Challenge Camp - Winter 2019',
@@ -153,7 +153,7 @@ export const de: TranslationData = {
         techLabel: '• Tech Stack:',
         langLabel: '• Sprachen:',
         langVal: 'Chinesisch (Muttersprache), Englisch (CET-6, TOEFL 80), Deutsch (A2+ im Selbststudium)',
-        hobbiesTitle: 'INTERESSEN & HOBBYS',
+        hobbiesTitle: 'PROJEKTE',
         hobbies: {
           hiking: 'Wandern',
           writing: 'Schreiben',
@@ -323,34 +323,40 @@ export const de: TranslationData = {
       projects: [
         {
           id: 'neinote',
-          name: 'Neinote · Twiggo',
-          subtitle: 'Twiggo · Neinote — Wo jedes kleine Detail zum Leben selbst zusammenfließt',
+          name: 'Neinote · Twiggo (枝络)',
+          subtitle: 'Twiggo (枝络) · Neinote — Capture, Connect, Convey',
           category: 'Productivity',
-          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Twiggo', 'Claude Code'],
-          badge: 'GO + REACT',
+          stack: ['Go', 'React', 'TypeScript', 'Tailwind', 'Wails3', 'MyGo', 'Twiggo', 'AI-Augmented'],
+          badge: 'Capture, Connect, Convey',
           image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop',
-          summary: 'Twiggo ist ein Kernmodul von Neinote, das alle kleinen Details zum Leben selbst zusammenführt — besuchen Sie den Link für Details.',
-          description: 'Als wichtiges Modul von Neinote konzentriert sich Twiggo darauf, die feinen Details des Alltags einzufangen und zu verbinden. Besuchen Sie die Twiggo · Neinote Seite über den Link, um alle Details zu entdecken.',
-          aiWorkflow: 'Erstellt mit Claude Code und Antigravity. Ich definierte Domänenmodelle, Schnittstellen und Architektur; KI implementierte den Go-Speicherdienst und das React-Interface.',
+          summary: 'Twiggo (枝络) ist ein Kernmodul von Neinote mit dem Ziel Capture, Connect, Convey — Alltagsdetails zu einem lebendigen Wissensnetz verbinden.',
+          description: 'Das Gesamtziel von Neinote + Twiggo (枝络) ist Capture, Connect und Convey. Twiggo erfasst und verknüpft flüchtige Gedanken und Alltagsdetails zu einem strukturierten, vermittelbaren Wissenssystem.',
+          aiWorkflow: 'Mensch-KI-Kollaboration über IDE, CLI und Web: ca. 70 % Google, 20 % ChatGPT, 10 % Anthropic. Ich leitete Architektur und Tech-Stack-Evolution; KI unterstützte Prototyping und Full-Stack-Umsetzung.',
           highlights: [
-            'Twiggo-Kernmodul: Wo jedes kleine Detail zum Leben selbst zusammenfließt',
-            'Verzögerungsfreie globale Blitz-Eingabe',
-            'Kontextbezogene Ordnung ohne digitales Chaos',
+            'Kernziel: Vollständiger Capture · Connect · Convey Wissenskreislauf',
+            'Twiggo (枝络): Verzögerungsfreie Erfassung & kontextbezogene Verknüpfung',
+            'Evolution über mehrere Stacks (Vue → Flutter → Tauri → React/Go)',
             'Besuchen Sie twiggo.tcommon.top für alle Details'
           ],
+          archiveVersions: [
+            { period: '2025.11', stage: 'Frühphase / newNein', tech: 'Vue 3 → React + Supabase', core: 'Karten-MVP, Multi-View & Markdown-Editor-Prototyp' },
+            { period: '2025.11 - 12', stage: 'BnX / Twigote', tech: 'Flutter Desktop + Drift/SQLite', core: '3-Spalten-Shell, Baum-Outliner & 3D-Galaxie-Graph' },
+            { period: '2026.01', stage: 'Neinote X', tech: 'Tauri + React 19 + TipTap + Orama', core: 'MathLive-Formeln, PDF-Annotation, MinerU & lokales RAG' },
+            { period: '2026.04', stage: 'block-os / blockos_new', tech: 'React 19 + Tailwind v4 + Supabase/CF', core: 'Block-KI-Workspace, InlineAI & Plugin-Architektur' }
+          ],
           link: 'https://twiggo.tcommon.top/',
-          status: 'Active Dev'
+          status: 'Live-Website'
         },
         {
           id: 'accum',
-          name: 'Accum (禾只)',
+          name: 'Amass (禾只)',
           subtitle: 'Plattformübergreifende Flutter-App zur Vermögens- und Gegenstandsordnung',
           category: 'Utility',
           stack: ['Flutter', 'Dart', 'Cross-Platform', 'Ordnung', 'Minimalist UI'],
-          badge: 'FLUTTER',
-          image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1200&auto=format&fit=crop',
+          badge: 'Verwalte dein Leben, nicht nur Vermögen',
+          image: '/amass-logo.jpg',
           summary: 'Eine plattformübergreifende Flutter-App für Vermögens- und Gegenstandsordnung mit seidenweicher, einfacher und direkter Interaktion.',
-          description: 'Accum (禾只) ist eine mit Flutter entwickelte plattformübergreifende App zur Verbesserung des Alltags durch klare Ordnung von Vermögenswerten und Gegenständen. Mit intuitiven Gesten und flüssigen Animationen wird jede Erfassung und Suche mühelos.',
+          description: 'Amass (禾只) ist eine mit Flutter entwickelte plattformübergreifende App zur Verbesserung des Alltags durch klare Ordnung von Vermögenswerten und Gegenständen. Mit intuitiven Gesten und flüssigen Animationen wird jede Erfassung und Suche mühelos.',
           aiWorkflow: 'Gemeinsam mit KI wurden Flutter-Zustandsverwaltung und Gestenanimationen für konsistente Performance auf allen Plattformen verfeinert.',
           highlights: [
             'Plattformübergreifendes Flutter-Erlebnis auf nativem Niveau',
@@ -358,8 +364,8 @@ export const de: TranslationData = {
             'Seidenweiche, einfache und direkte Interaktion',
             'Reduziertes, fokussiertes Design für den Alltag'
           ],
-          link: 'https://github.com/ruisihe/tahx',
-          status: 'Active Dev'
+          liveDemo: 'https://amass-demo.tcommon.top/',
+          status: 'Demo'
         }
       ],
       workflowBadge: 'ARBEITSWEISE',
