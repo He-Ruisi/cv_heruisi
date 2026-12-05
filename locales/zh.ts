@@ -33,7 +33,7 @@ export const zh: TranslationData = {
         resume: '简历',
         timeline: '轨迹',
         project: '造物',
-        blog: '随笔',
+        blog: '博客',
         about: '自述'
       },
       footer: {
@@ -110,6 +110,14 @@ export const zh: TranslationData = {
       calloutDesc: '',
       calloutBtn: '查阅',
       printBtn: '打印简历',
+      projectsTableTitle: '核心项目集 · SELECTED PROJECTS',
+      projectsTableViewAll: '进入造物展厅',
+      projectsTableCols: {
+        name: '项目',
+        stack: '技术栈',
+        summary: '简单介绍',
+        link: '链接'
+      },
       latex: {
         name: '何瑞斯 (Ruisi HE)',
         phone: '+86 15815548345',
@@ -376,7 +384,7 @@ export const zh: TranslationData = {
     },
     blog: {
       breadcrumb: '',
-      pageTitle: '随笔',
+      pageTitle: '博客',
       pageSub: '你是你生活唯一的参与者，唯一的记录者，唯一的见证者。',
       writings: [
         {

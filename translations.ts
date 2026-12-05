@@ -107,6 +107,14 @@ export interface TranslationData {
     calloutDesc: string;
     calloutBtn: string;
     printBtn: string;
+    projectsTableTitle: string;
+    projectsTableViewAll: string;
+    projectsTableCols: {
+      name: string;
+      stack: string;
+      summary: string;
+      link: string;
+    };
     latex: {
       name: string;
       phone: string;

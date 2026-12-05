@@ -111,6 +111,14 @@ export const de: TranslationData = {
       calloutDesc: 'Forschung an der SUSTech, Entschluss zum Studienabbruch Anfang 2025, Nomadenzeit in Xi\'an, Freiwilligendienste in Hebei und Yunnan sowie die 4D-Kompetenzmatrix befinden sich in Rubrik B.',
       calloutBtn: 'VOLLSTÄNDIGE CHRONIK ÖFFNEN (TIMELINE)',
       printBtn: 'LEBENSLAUF DRUCKEN',
+      projectsTableTitle: 'AUSGEWÄHLTE PROJEKTE · PORTFOLIO',
+      projectsTableViewAll: 'WERKSCHAU ÖFFNEN',
+      projectsTableCols: {
+        name: 'Projekt',
+        stack: 'Tech-Stack',
+        summary: 'Kurzbeschreibung',
+        link: 'Link'
+      },
       latex: {
         name: 'Ruisi HE',
         phone: '+86 15815548345',
@@ -376,60 +384,67 @@ export const de: TranslationData = {
       ]
     },
     blog: {
-      breadcrumb: 'RUBRIK D · LITERARISCHE BEILAGE & ESSAYS',
-      pageTitle: 'Literarische Beilage & Essays',
-      pageSub: 'Jenseits von Differentialgleichungen und Code: Schriftliche Erkundungen über Erde, Menschen und nomadische Bewegung.',
+      breadcrumb: '',
+      pageTitle: 'Blog',
+      pageSub: 'Du bist der einzige Teilnehmer, der einzige Chronist und der einzige Zeuge deines eigenen Lebens.',
       writings: [
         {
           id: 'w-1',
-          title: 'Stromleitungen in der Dämmerung von Xi\'an',
-          genre: '诗歌',
-          date: '2025 · Xi\'an',
-          excerpt: 'Schwarze geometrische Linien schneiden das Abendrot in geometrische Reihen. Man weiß nicht, welcher Draht zu antiken Palastlaternen führt und welcher den Code transportiert, den ich gerade ins Repository schob.',
+          title: 'Ohne Titel (Nr. 1)',
+          genre: 'Gedicht',
+          date: '2022 · Shenzhen',
+          excerpt: 'Mit nichts in der Hand gehe ich durch die Welt...',
           content: [
-            'Schwarze geometrische Linien schneiden das Abendrot in geometrische Reihen.',
-            'Taubenschwärme zeichnen Kegelschnitte über die alte Stadtmauer,',
-            'Man weiß nicht, welcher Draht zu kaiserlichen Palastlaternen führt,',
-            'Und welcher jenen Code transportiert, den ich soeben committete.',
-            'Geschichte ist eine noch nicht konvergierte numerische Iteration,',
-            'Während ich an der Straßenecke stehe,',
-            'Und eine dampfende Schale Chilinudeln in die Ewigkeit verwandle.'
+            'Mit nichts in der Hand gehe ich durch die Welt.',
+            'Wenn ich am Himmel einen Stern sehe, den ich kenne, folge ich ihm.',
+            'Wenn auf dem Boden ein Bach fließt, folge ich ihm.',
+            'Ich gehe einfach immer weiter, und weiter...',
+            'Eines Tages war da plötzlich ein Weg.',
+            'Eine Stimme sagte mir:',
+            'Geh schon... geh los!',
+            'Ich sagte nein,',
+            'Nein.',
+            'Karg und doch voller Leben – das ist meine Welt,',
+            'Und einen Weg gab es hier noch nie.'
           ]
         },
         {
           id: 'w-2',
-          title: 'Vom Elfenbeinturm zurück auf den Boden',
-          genre: '散文随笔',
-          date: '2025 · Essay',
-          excerpt: 'Der Studienabbruch war kein Aufgeben, sondern die Erkenntnis, ob ich einen akademischen Titel suchte oder ein selbstgebautes Zimmer mit Wind, Code und Leben.',
+          title: 'Unerträglich',
+          genre: 'Notiz',
+          date: '2023 · Essay',
+          excerpt: 'Ich habe mir fest vorgenommen, an einen Ort zu gehen, wo niemand ist...',
           content: [
-            'Im Labor durch optische Spektrometer blickend, erschien die Welt durch Glas gefiltert.',
-            'Ich achte diese Präzision, doch mein Herz sehnte sich nach unformatiertem Boden.',
-            'Im Moment des Abbruchs schien die Luft plötzlich weit und kühl zu werden.',
-            'In den Dörfern von Hebei, im Regen von Yunnan, im Dampf der Gassen von Xi\'an lernte ich wieder zu atmen.',
-            'Wenn ich nun die Zeichen von Go und React eintippe,',
-            'Geschieht dies nicht für ein Rigorosum,',
-            'Sondern als mein aufrichtigster Dialog mit der Welt.'
+            'Ich habe mir fest vorgenommen, an einen Ort zu gehen, wo niemand ist...',
+            'Ich dachte ständig, dass ich so ein Leben keinen Tag länger aushalte, aber ich wollte auch nicht einfach so mit der Bequemlichkeit brechen. Dafür braucht man echten Mut – und ehrlich gesagt war selbst mein Vertrauen in meine Zukunftspläne längst aufgebraucht.',
+            'Meine Geduld war praktisch am Ende. Jedes Mal, wenn ich daran dachte, wollte ich nur noch rufen: Genug! Dieses Leben, diese Gedanken, dieses Ich – es reicht mir einfach!',
+            'Unzählige Male – in der Sekunde, in der ich die Augen aufmachte, beim Essen mit Blick auf die weiße Wand oder hoch zu den grauen Hochhäusern und den zugemüllten Ecken – wälzte ich mich schlaflos hin und her. Jeden einzelnen Moment kochte ich innerlich vor ohnmächtiger Wut, schrie lautlos, brüllte innerlich:',
+            'Genug! Ich habe es satt! Und doch ertrug ich es Tag für Tag, Monat für Monat weiter. Ertrug ich am Ende nur noch das Ertragen selbst? Lebte ich jeden Tag vom Schmerz des Aushaltens?',
+            '...'
           ]
         },
         {
           id: 'w-3',
-          title: 'Geflüster vor dem Kollaps der Wellenfunktion',
-          genre: '诗歌',
-          date: '2024 · Shenzhen',
-          excerpt: 'In allen ungemessenen Zuständen existiere ich gleichzeitig zwischen Aufbruch und Ankunft.',
+          title: 'Über das Glück',
+          genre: 'Diskussion',
+          date: '2021 · Guizhou',
+          excerpt: 'Ist Glück eine feststehende Tatsache, oder kann es eine Haltung sein?',
           content: [
-            'Eile nicht, das Teilchen an einem festen Ort festzunageln.',
-            'In allen ungemessenen Zuständen,',
-            'Existiere ich gleichzeitig zwischen Aufbruch und Ankunft.',
-            'Die Wahrscheinlichkeitswolke zittert in der Nacht,',
-            'Jede getroffene Wahl,',
-            'Lässt unendliche Möglichkeiten zu einer einzigen, leuchtenden Spur kollabieren.'
+            'Ist Glück eine feststehende Tatsache, oder kann es eine Haltung sein?',
+            'Wenn Glück nur ein fester, bekannter Zustand wäre, wo läge dann die Messlatte für „glücklich“? Könnte man für das Leben eine Kurve zeichnen, ginge es ständig auf und ab. Ganz oben sagen wir sofort: Wir haben Glück gehabt. Ganz unten nennen wir es Pech...',
+            'Aber wer könnte schon für irgendjemanden eine Durchschnittslinie ziehen? Hängen wir an ganz normalen Tagen wirklich irgendwo zwischen Glück und Pech fest? Oder vergleichen wir uns einfach nur oberflächlich – selbst wenn wir ganz oben stehen, reicht ein Blick auf andere, wir denken „Ach, ich bin so viel schlechter als die“, und schon reden wir uns ein, ganz unten zu sein?',
+            'In diesem endlosen Vergleichen gibt es keinen Gewinner. Am Ende bleiben nur Müdigkeit und Leere.',
+            'Sieh „Glück“ lieber als eine Lebenseinstellung.',
+            'Du kannst das Geschehene nicht ändern, aber du entscheidest, wie du darauf schaust – du bestimmst deine Gedanken, dein Handeln, dein Herz!',
+            'Versuch doch mal, ganz anders mit dir umzugehen, wenn dich scheinbar das „Pech“ trifft. Vielleicht kannst nur du selbst die Fußnote zu deinem Leben schreiben:',
+            '„An diesem Tag hat mich jemand beschimpft, obwohl ich überhaupt nichts getan habe. Sie nannten mich einen Versager, der es nicht verdient zu leben...',
+            'Ich...',
+            'Aber ich habe höflich geantwortet, und ich werde mein Leben gut leben.“'
           ]
         }
       ],
-      colophonKicker: 'SCHLUSSWORT',
-      colophonQuote: '„Das Leben besteht aus mehr als grünen Terminal-Builds; es birgt Abendsonne hinter Stromleitungen und Erde frei von Formatierung.“'
+      colophonKicker: '',
+      colophonQuote: '„Du bist der einzige Zuhörer, der einzige Erzähler und der einzige Überlebende deines eigenen Lebens.“'
     },
     about: {
       breadcrumb: 'RUBRIK E · PHILOSOPHIE & HÄUFIGE FRAGEN',

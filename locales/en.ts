@@ -111,6 +111,14 @@ export const en: TranslationData = {
       calloutDesc: 'SUSTech academic research, the early 2025 withdrawal decision, Xi\'an nomad sojourn, volunteer fieldwork across Hebei and Yunnan, and the full 4D skill matrix are housed in Section B.',
       calloutBtn: 'OPEN CHRONOLOGY (TIMELINE)',
       printBtn: 'PRINT RESUME DOSSIER',
+      projectsTableTitle: 'SELECTED PROJECTS · PORTFOLIO INDEX',
+      projectsTableViewAll: 'OPEN SHOWCASE',
+      projectsTableCols: {
+        name: 'Project',
+        stack: 'Tech Stack',
+        summary: 'Summary',
+        link: 'Link'
+      },
       latex: {
         name: 'Ruisi HE',
         phone: '+86 15815548345',
@@ -376,60 +384,67 @@ export const en: TranslationData = {
       ]
     },
     blog: {
-      breadcrumb: 'SECTION D · LITERARY SUPPLEMENT & ESSAYS',
-      pageTitle: 'Literary Supplement & Essays',
-      pageSub: 'Beyond physical differential equations and code, documenting human sensitivity to land, crowds, and fluid nomadic existence.',
+      breadcrumb: '',
+      pageTitle: 'Blog',
+      pageSub: 'You are the only participant, the only chronicler, and the only witness of your own life.',
       writings: [
         {
           id: 'w-1',
-          title: 'Watching Power Lines in the Xi\'an Dusk',
-          genre: '诗歌',
-          date: '2025 · Xi\'an',
-          excerpt: 'Intersecting black geometric vectors slice the sunset into geometric sequences. You cannot tell which one leads to ancient palace lanterns, and which carries code just committed to the repository.',
+          title: 'Untitled (No. 1)',
+          genre: 'Poem',
+          date: '2022 · Shenzhen',
+          excerpt: 'With nothing to my name, I walk through the world...',
           content: [
-            'Intersecting black geometric vectors slice the sunset into geometric sequences.',
-            'Flocks of pigeons curve conic sections across ancient city walls,',
-            'You cannot tell which line leads to Tang Dynasty palace lanterns,',
-            'And which carries code I just committed to git.',
-            'History is a numerical iteration yet to converge,',
-            'While I stand at the street corner,',
-            'Savoring a hot bowl of chili noodles into eternity.'
+            'With nothing to my name, I walk through the world.',
+            'When I spot a star I know up in the sky, I follow it.',
+            'When there is a stream flowing on the ground, I follow it.',
+            'I just keep walking, on and on...',
+            'Then one day, out of nowhere, a road appeared.',
+            'A voice told me,',
+            'Go on... take it!',
+            'I said no,',
+            'No.',
+            'Barren yet full—this is my world,',
+            'And there was never a road to begin with.'
           ]
         },
         {
           id: 'w-2',
-          title: 'Retreating from Ivory Towers to the Ground',
-          genre: '散文随笔',
-          date: '2025 · Essay',
-          excerpt: 'Withdrawing was not surrender, but realizing whether what I sought was an academic title, or a self-built cabin echoing with wind, code, and sovereign living.',
+          title: 'Unbearable',
+          genre: 'Note',
+          date: '2023 · Essay',
+          excerpt: 'I made up my mind to go somewhere with nobody around...',
           content: [
-            'Looking at optical spectra in the laboratory, reality was filtered through precision glass.',
-            'I revere that precision, yet my pulse yearned to touch unformatted soil.',
-            'The instant I withdrew, the air suddenly felt vast and cool.',
-            'In Hebei villages, after Yunnan rainfall, amidst the lively steam of Xi\'an alleys, I relearned how to breathe.',
-            'Now tapping every character of Go and React on screen,',
-            'They are no longer written to pass an oral defense,',
-            'They are my most genuine, agile dialogue with the world.'
+            'I made up my mind to go somewhere with nobody around...',
+            'I kept thinking I could not put up with this life anymore, yet I did not want to just walk away from comfort either. That takes real guts—and honestly, even my confidence about planning for the future had worn thin.',
+            'My patience was pretty much gone. Every time I thought about it, I wanted to shout: Enough! This life, these thoughts, this version of me—I have had enough!',
+            'Countless times—the second I opened my eyes, staring at a blank white wall while eating, or looking up at tall buildings and trash-piled corners—I tossed and turned. Every single moment, I was raging inside, screaming silently, even roaring—',
+            'Enough! I am done with this! Yet day after day, month after month, I kept putting up with it. Was I just enduring endurance itself? Feeding on the pain of putting up with it every single day?',
+            '...'
           ]
         },
         {
           id: 'w-3',
-          title: 'Whisper Before Wavefunction Collapse',
-          genre: '诗歌',
-          date: '2024 · Shenzhen',
-          excerpt: 'In all unmeasured states, I exist simultaneously between departure and arrival.',
+          title: 'On Luck',
+          genre: 'Discussion',
+          date: '2021 · Guizhou',
+          excerpt: 'Is luck a fixed fact, or can it be an attitude?',
           content: [
-            'Do not rush to pin the particle to a fixed coordinate.',
-            'In all unmeasured states,',
-            'I exist simultaneously between departure and arrival.',
-            'The probability cloud quivers in the dark,',
-            'Every choice made,',
-            'Collapses boundless potentials into a solitary, luminous footprint.'
+            'Is luck a fixed fact, or can it be an attitude?',
+            'If luck is just a fixed state we already know, where is the bar for "lucky"? If you could draw a line for a person\'s life, it is always going up and down. At the peaks, we are quick to say we are lucky. In the valleys, we call it bad luck...',
+            'But who gets to draw the average line for anyone\'s life? On ordinary days, are we really stuck bouncing between good luck and bad luck? Or are we just doing shallow comparisons—even when we are at a peak, one glance at someone else makes us think, "Man, I\'m nowhere near them," and suddenly we decide we are in a valley?',
+            'In an endless game of comparison, nobody wins. All you get at the end is exhaustion and emptiness.',
+            'Try treating "luck" as an attitude toward life instead.',
+            'You cannot change what has already happened, but you get to decide how you look at it—you control your thoughts, your actions, your heart!',
+            'Try responding differently the next time you feel like "bad luck" hit you. Maybe only you get to write the footnote to your own life:',
+            '"On this day, someone cursed me out even though I hadn\'t done a thing. They called me a loser who didn\'t deserve to live...',
+            'I...',
+            'But I answered them politely, and I\'m going to live my life well."'
           ]
         }
       ],
-      colophonKicker: 'COLOPHON',
-      colophonQuote: '“Life contains more than green terminal builds; it holds sunsets sliced by ancient power lines, and soil free from formatting.”'
+      colophonKicker: '',
+      colophonQuote: '“You are the only listener, the only narrator, and the only survivor of your own life.”'
     },
     about: {
       breadcrumb: 'SECTION E · PHILOSOPHY & FREQUENTLY ASKED QUESTIONS',
