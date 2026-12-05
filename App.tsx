@@ -400,7 +400,9 @@ const App: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#111111]/15 text-xs sm:text-sm">
-                    {t.project.projects.map((proj) => (
+                    {t.project.projects.map((proj) => {
+                      const projectUrl = proj.liveDemo || proj.link || '';
+                      return (
                       <tr key={proj.id} className="hover:bg-[#F9F9F7]/80 transition-colors align-top">
                         <td className="py-4 px-4 sm:px-6 whitespace-nowrap">
                           <div className="font-serif font-bold text-base text-[#111111]">{proj.name}</div>
@@ -424,18 +426,23 @@ const App: React.FC = () => {
                           {proj.summary}
                         </td>
                         <td className="py-4 px-4 sm:px-6 whitespace-nowrap text-right">
-                          <a
-                            href={proj.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#CC0000] hover:text-[#111111] hover:underline"
-                          >
-                            <span>{proj.link.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                          </a>
+                          {projectUrl ? (
+                            <a
+                              href={projectUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#CC0000] hover:text-[#111111] hover:underline"
+                            >
+                              <span>{projectUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+                              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                            </a>
+                          ) : (
+                            <span className="font-mono text-xs text-[#737373]">—</span>
+                          )}
                         </td>
                       </tr>
-                    ))}
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -739,8 +746,26 @@ const App: React.FC = () => {
               </p>
             </div>
 
-            {/* 4-Column Newspaper Project Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Workflow Pillars Bar */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+              {(language === 'zh'
+                ? ['设计交互', '架构先行', '人机协同']
+                : language === 'de'
+                ? ['Interaktionsdesign', 'Architektur zuerst', 'Mensch-KI-Synergie']
+                : ['Interaction Design', 'Architecture First', 'Human-AI Synergy']
+              ).map((label, idx) => (
+                <div
+                  key={idx}
+                  className="bg-[#111111] text-[#F9F9F7] px-5 py-3.5 border border-[#111111] flex items-center justify-between font-mono text-xs font-bold tracking-widest uppercase"
+                >
+                  <span className="text-[#CC0000]">0{idx + 1}.</span>
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Adaptive Newspaper Project Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6">
               {t.project.projects.map((proj, idx) => (
                 <ProjectCard
                   key={proj.id}
@@ -750,37 +775,6 @@ const App: React.FC = () => {
                   onClick={() => setSelectedProjectId(proj.id)}
                 />
               ))}
-            </div>
-
-            {/* AI-Augmented Workflow Deep-dive Bar */}
-            <div className="mt-14 p-8 bg-[#111111] text-[#F9F9F7] border-2 border-[#111111] hard-shadow">
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#333333] pb-4 mb-6">
-                <div>
-                  <span className="font-mono text-xs font-bold text-[#CC0000] uppercase tracking-widest block mb-1">
-                    {t.project.workflowBadge}
-                  </span>
-                  <h3 className="font-serif text-2xl font-black">
-                    {t.project.workflowHeadline}
-                  </h3>
-                </div>
-                <button
-                  onClick={() => navigateTo('project')}
-                  className="bg-[#F9F9F7] text-[#111111] px-5 py-2 font-mono text-xs font-bold uppercase hover:bg-[#CC0000] hover:text-white transition-colors shrink-0"
-                >
-                  {t.project.workflowCta}
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
-                {t.project.steps.map((st, sIdx) => (
-                  <div key={sIdx} className="border border-[#333333] p-4 bg-[#1a1a1a]">
-                    <span className="text-[#CC0000] font-bold block mb-1">{st.num}. {st.title}</span>
-                    <p className="text-[#A3A3A3] font-body text-xs leading-relaxed">
-                      {st.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
           </motion.main>
         )}
