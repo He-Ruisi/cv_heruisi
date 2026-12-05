@@ -501,16 +501,19 @@ const App: React.FC = () => {
                           <div className="pt-1 text-[#444444]">
                             <span className="font-bold text-[#111111]">{t.resume.latex.langLabel}</span> {t.resume.latex.langVal}
                           </div>
+                          <div className="text-[#444444]">
+                            <span className="font-bold text-[#111111]">{t.resume.latex.techLabel}</span> Flutter, Go, Java, MATLAB, Python, React, Scheme, TypeScript
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Unified Skills & Projects Section inside LaTeX Resume */}
-                  <div className="mt-5 pt-4 border-t border-[#111111]">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111] pb-1 mb-2.5">
+                  {/* Projects Table inside LaTeX Resume */}
+                  <div className="mt-4 pt-3 border-t border-[#111111]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111] pb-1 mb-2">
                       <h4 className="font-mono text-xs font-black uppercase tracking-wider text-[#111111]">
-                        {t.resume.latex.skillsTitle} & {t.resume.latex.hobbiesTitle}
+                        {t.resume.latex.hobbiesTitle}
                       </h4>
                       <button
                         onClick={() => navigateTo('project')}
@@ -521,17 +524,12 @@ const App: React.FC = () => {
                       </button>
                     </div>
 
-                    <div className="text-[11px] text-[#444444] mb-3">
-                      <span className="font-bold text-[#111111]">{t.resume.latex.techLabel}</span> Flutter, Go, Java, MATLAB, Python, React, Scheme, TypeScript
-                    </div>
-
                     <div className="overflow-x-auto border border-[#111111]/25">
                       <table className="w-full border-collapse text-left text-[11px]">
                         <thead>
                           <tr className="border-b border-[#111111]/30 bg-[#F9F9F7] font-mono text-[10px] font-bold uppercase tracking-wider text-[#525252]">
                             <th className="py-1.5 px-2.5 whitespace-nowrap">{t.resume.projectsTableCols.name}</th>
                             <th className="py-1.5 px-2.5 whitespace-nowrap">{t.resume.projectsTableCols.stack}</th>
-                            <th className="py-1.5 px-2.5">{t.resume.projectsTableCols.summary}</th>
                             <th className="py-1.5 px-2.5 whitespace-nowrap text-right">{t.resume.projectsTableCols.link}</th>
                           </tr>
                         </thead>
@@ -539,8 +537,8 @@ const App: React.FC = () => {
                           {t.project.projects.map((proj) => {
                             const projectUrl = proj.liveDemo || proj.link || '';
                             return (
-                              <tr key={proj.id} className="align-top">
-                                <td className="py-2 px-2.5 whitespace-nowrap">
+                              <tr key={proj.id} className="align-middle">
+                                <td className="py-1.5 px-2.5 whitespace-nowrap">
                                   <div className="flex items-center gap-1.5">
                                     <img
                                       src={proj.id === 'neinote' ? '/twiggo-logo.jpg' : '/amass-logo.jpg'}
@@ -550,13 +548,10 @@ const App: React.FC = () => {
                                     <span className="font-bold text-[#111111]">{proj.name}</span>
                                   </div>
                                 </td>
-                                <td className="py-2 px-2.5 font-mono text-[10px] text-[#444444]">
+                                <td className="py-1.5 px-2.5 font-mono text-[10px] text-[#444444]">
                                   {proj.stack.slice(0, 4).join(', ')}
                                 </td>
-                                <td className="py-2 px-2.5 text-[#404040] leading-snug">
-                                  {proj.summary}
-                                </td>
-                                <td className="py-2 px-2.5 whitespace-nowrap text-right font-mono text-[10px]">
+                                <td className="py-1.5 px-2.5 whitespace-nowrap text-right font-mono text-[10px]">
                                   {projectUrl ? (
                                     <a
                                       href={projectUrl}
